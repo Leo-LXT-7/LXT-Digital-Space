@@ -42,7 +42,7 @@ export const hero = {
   meta: ['Based in Nanning, China', 'Building independently with AI'],
   photo: {
     image: 'assets/portrait-main.jpg',
-    alt: 'LXT 站在漓江边的鹅卵石滩上，身后是象鼻山'
+    alt: 'LXT 站在漓江边的鹅卵石滩上，身后是象鼻山的插画化人像'
   },
   figureCaption: { left: 'LXT', right: '广西 · 桂林' }
 };
