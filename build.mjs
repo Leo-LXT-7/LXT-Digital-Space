@@ -14,8 +14,10 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const R = (...p) => path.join(root, ...p);
 
+// 生产默认域名：Cloudflare Pages 构建时不带参数也能拿到绝对 canonical / og:image
+const DEFAULT_SITE_URL = 'https://lxt-digital-space.pages.dev';
 const urlArg = process.argv.find((a) => a.startsWith('--url='));
-const siteUrl = (urlArg ? urlArg.slice(6) : (process.env.SITE_URL || '')).replace(/\/+$/, '');
+const siteUrl = (urlArg ? urlArg.slice(6) : (process.env.SITE_URL || DEFAULT_SITE_URL)).replace(/\/+$/, '');
 
 const data = await import(pathToUrl(R('src/data.js')));
 const { site, nav, hero, projectsSection, projects, practice, about, contact, footer } = data;

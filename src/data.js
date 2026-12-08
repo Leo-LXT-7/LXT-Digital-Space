@@ -72,7 +72,7 @@ export const projects = [
     ],
     status: 'live',
     statusLabel: 'Live',
-    liveUrl: 'https://the-thingking-lab.pages.dev/'
+    liveUrl: 'https://the-thinking-lab.pages.dev/'
   },
   {
     id: 'duzheng',
