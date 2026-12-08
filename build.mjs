@@ -260,5 +260,26 @@ for (const entry of fs.readdirSync(R('assets'), { withFileTypes: true })) {
 }
 
 const kb = (n) => (n / 1024).toFixed(0) + ' KB';
+
+/* ---------------- Cloudflare Pages：缓存与安全头 ---------------- */
+// HTML 每次回源校验，静态资源（图片/字体）长缓存，避免首屏 TTFB 抖动
+const headers = `# 由 build.mjs 生成；Cloudflare Pages 读取 \`_headers\`
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`;
+fs.writeFileSync(R('dist/_headers'), headers, 'utf8');
 console.log('built dist/index.html  ' + kb(Buffer.byteLength(html)) + '  (fonts ' + kb(fontBytes) + ' raw)');
 console.log('projects:', projects.length, '| channels configured:', configured.length, '| siteUrl:', siteUrl || '(none)');

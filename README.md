@@ -80,9 +80,17 @@ npm run fonts                 # 改了中文文案后重新子集化字体（需
 
 站点是纯静态文件，`dist/` 即全部产物：
 
-- **Cloudflare Pages**：新建项目 → 直连 Git 仓库（构建命令 `node build.mjs`，输出目录 `dist`），或直接拖拽 `dist/` 上传。
+- **Cloudflare Pages**：新建项目 → 直连 Git 仓库，构建命令 `node build.mjs`，输出目录 `dist`，生产分支 `main`（`.node-version` 已固定 Node 22）；也可以在本地 `npx wrangler pages deploy dist --project-name=<项目名>` 直接上传。
 - **本地/其他任意静态托管**：把 `dist/` 整个目录上传即可，`index.html` 与 `assets/` 必须同目录。
 - 绑定自有域名后，建议 `npm run build -- --url=https://your-domain.com` 再发布一次，让 canonical 与分享链接使用正式地址。
+
+### 缓存策略
+
+构建会自动生成 `dist/_headers`（Cloudflare Pages 读取），原则是「HTML 回源校验、静态资源长缓存」：
+
+- `/`、`/index.html`：`max-age=0, must-revalidate` —— 内容一改立刻生效；
+- `/assets/*`（图片、封面）：`max-age=31536000, immutable` —— 文件名不变就永远命中边缘缓存，首字节稳定；
+- 同时附带 `X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy`、`COOP` 等基础安全头。
 
 ## 许可
 
