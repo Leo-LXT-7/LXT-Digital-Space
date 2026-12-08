@@ -44,7 +44,7 @@ export const hero = {
     image: 'assets/portrait-main.jpg',
     alt: 'LXT 站在漓江边的鹅卵石滩上，身后是象鼻山'
   },
-  figureCaption: { left: 'FIG. 01', right: '桂林 · 2026' }
+  figureCaption: { left: 'LXT', right: '广西 · 桂林' }
 };
 
 export const projectsSection = {

@@ -365,17 +365,24 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
   color: var(--line-strong);
 }
 
-/* 小尺寸“书卡”：纸面卡框 + 极细边 + 柔和投影，让右侧不抢标题重心 */
+/* 小尺寸“书卡”：纸面卡框 + 多层次投影，做出实体画框的厚度感 */
 .hero-figure {
+  position: relative;
   width: 100%;
   max-width: 268px;
   justify-self: end;
   padding: 10px 10px 0;
-  background: #FFFDF7;
-  border: 1px solid var(--line);
+  background: linear-gradient(168deg, #FFFEFB 0%, #FBF9F2 46%, #F3F1E8 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
   box-shadow:
-    0 28px 52px -34px rgba(23, 22, 20, .34),
-    0 2px 5px rgba(23, 22, 20, .05);
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -4px 6px -4px rgba(23, 22, 20, .16),
+    0 3px 0 -1px #EDE9DD,
+    0 5px 8px -6px rgba(23, 22, 20, .22),
+    0 18px 30px -16px rgba(23, 22, 20, .26),
+    0 46px 66px -44px rgba(23, 22, 20, .52);
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease;
 }
 .hero-art {
   border: 1px solid var(--line);
@@ -385,8 +392,13 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
 .hero-photo {
   position: relative;
   border: 1px solid var(--line-strong);
+  border-radius: 2px;
   background: var(--paper-2);
   overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .8),
+    0 6px 14px -9px rgba(23, 22, 20, .5),
+    0 14px 22px -18px rgba(23, 22, 20, .4);
 }
 .hero-photo::after {
   content: "";
@@ -407,6 +419,27 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-2);
+}
+.hero-figure figcaption span:first-child {
+  font-weight: 500;
+  letter-spacing: .22em;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .hero-figure:hover {
+    transform: translateY(-4px) rotate(-.4deg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .95),
+      inset 0 -1px 0 rgba(23, 22, 20, .05),
+      0 2px 3px rgba(23, 22, 20, .06),
+      0 6px 12px -4px rgba(23, 22, 20, .1),
+      0 22px 34px -18px rgba(23, 22, 20, .3),
+      0 60px 76px -50px rgba(23, 22, 20, .5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-figure,
+  .hero-figure:hover { transition: none; transform: none; }
 }
 
 .hero-foot {
@@ -1034,7 +1067,7 @@ a.project-media:hover img { transform: scale(1.024); }
         <div class="hero-photo">
           <img src="assets/portrait-main.jpg" alt="LXT 站在漓江边的鹅卵石滩上，身后是象鼻山" width="1000" height="1250" fetchpriority="high" decoding="async">
         </div>
-        <figcaption><span>FIG. 01</span><span>桂林 · 2026</span></figcaption>
+        <figcaption><span>LXT</span><span>广西 · 桂林</span></figcaption>
       </figure>
     </div>
 
