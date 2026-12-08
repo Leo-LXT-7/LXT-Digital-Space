@@ -1,0 +1,12 @@
+{
+  "name": "lxt-digital-space",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LXT Digital Space — Independent AI Builder 的个人数字空间（静态站点）",
+  "scripts": {
+    "build": "node build.mjs",
+    "fonts": "python tools/subset_fonts.py",
+    "preview": "node tools/serve.mjs"
+  }
+}

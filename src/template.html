@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="keywords" content="{{KEYWORDS}}">
+<meta name="author" content="LXT">
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<meta name="color-scheme" content="light">
+{{URL_TAGS}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{DESCRIPTION}}">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<script type="application/ld+json">{{JSONLD}}</script>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="LXT Digital Space 首页">
+      <span class="brand-mark">{{SHORT_NAME}}</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-name">Digital Space</span>
+    </a>
+    <nav class="nav" id="primary-nav" aria-label="主导航">
+      {{NAV_LINKS}}
+    </nav>
+    <div class="header-side">
+      <a class="status-pill" href="#contact"><span class="dot" aria-hidden="true"></span><span>Open for collaboration</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开菜单">
+        <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ 01 HERO ============================ -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-en">{{HERO_EYEBROW}}</span><span class="eyebrow-cn">{{HERO_EYEBROW_CN}}</span></p>
+        <h1 class="hero-title">{{HERO_TITLE}}</h1>
+        <p class="hero-cn">{{HERO_CN_HEADLINE}}</p>
+        <p class="hero-lede">{{HERO_LEDE}}</p>
+        <div class="hero-actions">
+          <a class="btn" href="{{HERO_CTA_HREF}}">{{HERO_CTA_LABEL}}<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="{{HERO_CTA2_HREF}}">{{HERO_CTA2_LABEL}}<span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-meta">{{HERO_META}}</p>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="hero-photo">
+          <img src="{{HERO_PHOTO}}" alt="{{HERO_PHOTO_ALT}}" width="1000" height="1250" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption><span>{{FIG_LEFT}}</span><span>{{FIG_RIGHT}}</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap hero-foot">
+      <span>{{SITE_NAME}}</span>
+      <span class="hero-foot-rule" aria-hidden="true"></span>
+      <a href="#projects">Scroll <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ========================= 02 PROJECTS ========================= -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">{{PROJECTS_NUM}}</span><span class="eyebrow-en">{{PROJECTS_EYEBROW}}</span><span class="eyebrow-cn">{{PROJECTS_EYEBROW_CN}}</span></p>
+        <h2 class="section-title">{{PROJECTS_TITLE}}</h2>
+        <p class="section-intro">{{PROJECTS_INTRO}}</p>
+      </header>
+      <div class="projects">
+{{PROJECTS_HTML}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== 03 PRACTICE ======================== -->
+  <section class="section" id="practice">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">{{PRACTICE_NUM}}</span><span class="eyebrow-en">{{PRACTICE_EYEBROW}}</span><span class="eyebrow-cn">{{PRACTICE_EYEBROW_CN}}</span></p>
+        <h2 class="section-title">{{PRACTICE_TITLE}}</h2>
+        <p class="section-intro">{{PRACTICE_LEDE}}</p>
+      </header>
+      <ol class="capabilities">
+{{PRACTICE_HTML}}
+      </ol>
+      <p class="practice-note"><span>{{PRACTICE_NOTE}}</span><a class="link-quiet" href="{{PRACTICE_CTA_HREF}}">{{PRACTICE_CTA_LABEL}}<span class="arrow" aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+
+  <!-- =========================== 04 ABOUT ========================== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow"><span class="num">{{ABOUT_NUM}}</span><span class="eyebrow-en">{{ABOUT_EYEBROW}}</span><span class="eyebrow-cn">{{ABOUT_EYEBROW_CN}}</span></p>
+        <h2 class="section-title">{{ABOUT_TITLE}}</h2>
+      </header>
+      <div class="about-grid">
+        <div class="about-text">
+{{ABOUT_PARAGRAPHS}}
+          <div class="about-now">
+            <p class="about-now-label"><span>{{NOW_LABEL}}</span><span class="about-now-date">{{NOW_DATE}}</span></p>
+            <ul class="about-now-list">
+{{NOW_ITEMS}}
+            </ul>
+          </div>
+        </div>
+        <ul class="about-themes">
+{{THEMES_HTML}}
+        </ul>
+      </div>
+      <figure class="about-figure">
+        <img src="{{ABOUT_IMAGE}}" srcset="{{ABOUT_IMAGE_SRCSET}}" sizes="(max-width: 860px) 92vw, 1240px" alt="{{ABOUT_IMAGE_ALT}}" width="1600" height="1067" loading="lazy" decoding="async">
+        <figcaption><span>{{ABOUT_FIG_LEFT}}</span><span>{{ABOUT_FIG_RIGHT}}</span></figcaption>
+      </figure>
+      <div class="about-quote">
+        <blockquote>
+          <p>{{ABOUT_QUOTE}}</p>
+          <footer><span class="quote-cn">{{ABOUT_QUOTE_CN}}</span><span class="quote-sig">— {{ABOUT_SIGNATURE}}</span></footer>
+        </blockquote>
+      </div>
+      <figure class="about-figure about-figure--close">
+        <img src="{{ABOUT_CLOSE_IMAGE}}" alt="{{ABOUT_CLOSE_ALT}}" width="1620" height="1080" loading="lazy" decoding="async">
+        <figcaption><span>{{ABOUT_CLOSE_FIG_LEFT}}</span><span>{{ABOUT_CLOSE_FIG_RIGHT}}</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================== 05 CONTACT ========================= -->
+  <section class="section section-contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">{{CONTACT_NUM}}</span><span class="eyebrow-en">{{CONTACT_EYEBROW}}</span><span class="eyebrow-cn">{{CONTACT_EYEBROW_CN}}</span></p>
+      <div class="contact-grid">
+        <div class="contact-main">
+          <h2 class="contact-title">{{CONTACT_TITLE}}</h2>
+          <p class="contact-cn">{{CONTACT_CN}}</p>
+{{CONTACT_CHANNELS}}
+        </div>
+        <div class="contact-side">
+          <p class="contact-side-label">Open for</p>
+          <ul class="contact-open">
+{{CONTACT_OPEN}}
+          </ul>
+          <a class="link-quiet contact-back" href="#projects">再看一次作品<span class="arrow" aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark">{{SHORT_NAME}}</span>
+      <span class="footer-name">{{SITE_NAME}}</span>
+    </div>
+    <p class="footer-note">{{FOOTER_NOTE}}</p>
+    <p class="footer-copy">© {{YEAR}} {{SITE_NAME}}</p>
+  </div>
+</footer>
+
+<script>{{SCRIPT}}</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg viewBox="0 0 440 560" role="img" aria-labelledby="art-title art-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="art-title">研究图：从想法到形态</title>
+            <desc id="art-desc">由细网格线、两个同心圆与一段绿色圆弧构成的抽象图形，象征想法逐步收敛为形态的过程。</desc>
+            <g stroke="var(--line)" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="0" x2="0" y2="560"></line>
+              <line x1="88" y1="0" x2="88" y2="560"></line>
+              <line x1="176" y1="0" x2="176" y2="560"></line>
+              <line x1="264" y1="0" x2="264" y2="560"></line>
+              <line x1="352" y1="0" x2="352" y2="560"></line>
+              <line x1="440" y1="0" x2="440" y2="560"></line>
+            </g>
+            <g aria-hidden="true">
+              <circle cx="204" cy="214" r="170" fill="none" stroke="var(--ink)" stroke-opacity="0.13" stroke-width="1"></circle>
+              <circle cx="236" cy="246" r="118" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round"></circle>
+              <path d="M204 44 A170 170 0 0 1 374 214" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"></path>
+              <circle cx="374" cy="214" r="3" fill="var(--accent)"></circle>
+              <circle cx="204" cy="44" r="2.2" fill="var(--ink)" fill-opacity="0.5"></circle>
+              <g stroke="var(--ink)" stroke-opacity="0.32" stroke-width="1">
+                <line x1="204" y1="404" x2="204" y2="418"></line>
+                <line x1="197" y1="411" x2="211" y2="411"></line>
+              </g>
+            </g>
+            <g aria-hidden="true" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.4">
+              <text x="0" y="436" fill-opacity="0.9">IDEA</text>
+              <text x="404" y="436" fill-opacity="0.9" text-anchor="end">FORM</text>
+            </g>
+            <g aria-hidden="true" stroke="var(--ink)" stroke-opacity="0.3" stroke-width="1">
+              <line x1="0" y1="452" x2="440" y2="452"></line>
+              <line x1="0" y1="446" x2="0" y2="458"></line>
+              <line x1="440" y1="446" x2="440" y2="458"></line>
+            </g>
+            <g aria-hidden="true" fill="var(--ink-2)" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.4">
+              <text x="0" y="486">STUDY 01</text>
+              <text x="0" y="504" fill-opacity="0.7">GRID / CIRCLE / ARC</text>
+              <text x="440" y="504" text-anchor="end" fill-opacity="0.7">NANNING</text>
+            </g>
+            <g aria-hidden="true" fill="var(--accent)">
+              <circle cx="404" cy="482" r="2"></circle>
+              <circle cx="416" cy="482" r="2" fill-opacity="0.55"></circle>
+              <circle cx="428" cy="482" r="2" fill-opacity="0.28"></circle>
+            </g>
+          </svg>
