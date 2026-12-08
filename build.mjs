@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -249,6 +250,20 @@ let html = template.replace(/\{\{([A-Z0-9_]+)\}\}/g, (m, key) => (key in tokens 
 
 const leftover = html.match(/\{\{[A-Z0-9_]+\}\}/g);
 if (leftover) console.warn('! unresolved tokens:', leftover.join(', '));
+
+/* ---------------- 资源指纹 ----------------
+ * /assets/* 是 immutable 长缓存，文件名不变会导致换图后浏览器仍用旧图。
+ * 这里给每张资源加 ?v=<内容哈希>，内容一变 URL 就变，缓存自然失效。
+ */
+const fingerprint = new Map();
+for (const entry of fs.readdirSync(R('assets'), { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const hash = crypto.createHash('sha1').update(fs.readFileSync(R('assets', entry.name))).digest('hex').slice(0, 8);
+  fingerprint.set(entry.name, `${entry.name}?v=${hash}`);
+}
+html = html.replace(/assets\/([\w.\-]+\.(?:jpg|jpeg|png|svg|webp|ico|woff2?|mp4))(?!\?)/g, (m, name) =>
+  fingerprint.has(name) ? `assets/${fingerprint.get(name)}` : m
+);
 
 /* ---------------- write ---------------- */
 fs.mkdirSync(R('dist'), { recursive: true });
