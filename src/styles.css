@@ -245,7 +245,7 @@ em { font-style: italic; }
   box-shadow: 0 0 0 3px rgba(49, 89, 77, .12);
 }
 
-.nav-toggle { display: none; align-items: center; gap: 9px; }
+.nav-toggle { display: none; align-items: center; gap: 9px; min-height: 44px; padding: 0; margin: -12px 0; background: none; border: 0; color: inherit; }
 .nav-toggle-text {
   font-size: 10.5px;
   letter-spacing: .16em;
@@ -330,23 +330,46 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
   color: var(--line-strong);
 }
 
-.hero-figure { width: 100%; max-width: 440px; justify-self: end; }
+/* 小尺寸“书卡”：纸面卡框 + 极细边 + 柔和投影，让右侧不抢标题重心 */
+.hero-figure {
+  width: 100%;
+  max-width: 268px;
+  justify-self: end;
+  padding: 10px 10px 0;
+  background: #FFFDF7;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 28px 52px -34px rgba(23, 22, 20, .34),
+    0 2px 5px rgba(23, 22, 20, .05);
+}
 .hero-art {
   border: 1px solid var(--line);
   background: linear-gradient(180deg, #FCFCF9 0%, #F6F5EF 100%);
 }
 .hero-art svg { width: 100%; height: auto; }
-.hero-photo { border: 1px solid var(--line); background: var(--paper-2); overflow: hidden; }
+.hero-photo {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(250, 250, 247, .38);
+  pointer-events: none;
+}
 .hero-photo img { display: block; width: 100%; height: auto; }
 .hero-figure figcaption {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 12px;
-  padding-top: 10px;
+  gap: 10px;
+  margin-top: 9px;
+  padding: 9px 1px 10px;
   border-top: 1px solid var(--line);
-  font-size: 10px;
-  letter-spacing: .18em;
+  font-size: 9px;
+  letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -789,7 +812,8 @@ a.project-media:hover img { transform: scale(1.024); }
   gap: 16px 32px;
   align-items: baseline;
 }
-.footer-brand { display: inline-flex; align-items: baseline; gap: 10px; }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+.footer-logo { width: 34px; height: 34px; border-radius: 7px; flex: none; opacity: .92; }
 .footer-name { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
 .footer-note, .footer-copy { font-size: 11px; letter-spacing: .06em; color: var(--ink-2); }
 .footer-copy { text-align: right; letter-spacing: .1em; text-transform: uppercase; font-size: 10px; }
@@ -878,7 +902,7 @@ a.project-media:hover img { transform: scale(1.024); }
     gap: 36px;
     align-items: start;
   }
-  .hero-figure { justify-self: stretch; max-width: 420px; }
+  .hero-figure { justify-self: start; max-width: 232px; }
   .hero-title { font-size: clamp(42px, 11.4vw, 72px); }
   .hero-foot { margin-top: 44px; }
 
@@ -908,7 +932,7 @@ a.project-media:hover img { transform: scale(1.024); }
   .hero-meta { display: block; font-size: 9.5px; letter-spacing: .14em; line-height: 2; }
   .hero-meta span { display: block; }
   .hero-meta span + span::before { content: none; }
-  .hero-figure { max-width: 100%; }
+  .hero-figure { max-width: 208px; }
   .hero-actions { gap: 16px; }
   .btn { padding: 14px 22px; font-size: 13px; }
   .project-head { grid-template-columns: 24px minmax(0, 1fr); }
@@ -917,4 +941,12 @@ a.project-media:hover img { transform: scale(1.024); }
   .about-quote p { font-size: clamp(24px, 8vw, 34px); }
   .about-figure img { height: auto; }
   .footer-copy { text-align: left; }
+}
+
+/* ---------- 窄屏（<=400px）：眉标不断行、触控目标 >= 44px ---------- */
+@media (max-width: 400px) {
+  .eyebrow { gap: 8px; font-size: 9.5px; letter-spacing: .08em; }
+  .eyebrow::before { width: 16px; }
+  .hero-foot a,
+  .link-quiet { display: inline-flex; align-items: center; min-height: 44px; }
 }
