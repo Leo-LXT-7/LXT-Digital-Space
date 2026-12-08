@@ -193,6 +193,7 @@ const tokens = {
   HERO_PHOTO_ALT: hero.photo.alt,
   FIG_LEFT: hero.figureCaption.left,
   FIG_RIGHT: hero.figureCaption.right,
+  FIG_MARK: fs.readFileSync(R('src/art/lxt-wordmark.svg'), 'utf8').trim(),
   PROJECTS_NUM: projectsSection.num,
   PROJECTS_EYEBROW: projectsSection.eyebrow,
   PROJECTS_EYEBROW_CN: projectsSection.eyebrowCn,

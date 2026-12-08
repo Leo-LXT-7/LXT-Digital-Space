@@ -375,6 +375,7 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
 .hero-photo img { display: block; width: 100%; height: auto; }
 .hero-figure figcaption {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-top: 9px;
@@ -385,11 +386,9 @@ body.nav-open .nav-toggle-bars i:last-child { transform: translateY(-3px) rotate
   text-transform: uppercase;
   color: var(--ink-2);
 }
-.hero-figure figcaption span:first-child {
-  font-weight: 500;
-  letter-spacing: .22em;
-  color: var(--ink);
-}
+/* 底栏左侧的 LXT 定稿字标（Bodoni Moda 转 SVG 路径，不依赖字体） */
+.fig-mark { display: inline-flex; align-items: center; }
+.fig-mark svg { display: block; height: 8px; width: auto; fill: var(--ink); }
 @media (hover: hover) {
   .hero-figure:hover {
     transform: translateY(-4px) rotate(-.4deg);
