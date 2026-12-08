@@ -32,7 +32,7 @@
 - [x] 首页视觉：暖白纸感 + 衬线大标题 + 细线分隔 + 编号章节，无渐变/机器人/科技光效。
 - [x] 个人品牌定位：Hero 明示 Independent AI Builder 与「From Ideas to Reality.」。
 - [x] 三个项目均有展示入口（01/02/03），两张为真实产品截图，第三个为明确的建设中封面。
-- [x] 已上线产品链接真实有效：`the-thingking-lab.pages.dev`、`duzheng-project.pages.dev`（均已实测 200）。
+- [x] 已上线产品链接真实有效：`the-thinking-lab.pages.dev`、`duzheng-project.pages.dev`（均已实测 200）。
 - [x] 产品截图真实；Football Edge 未提供地址，使用文字封面并标注 `In Development`，未伪造界面。
 - [x] 项目内容由 `src/data.js` 驱动，增删作品不需改页面结构；`liveUrl` 为空时不渲染链接。
 - [x] 商业合作方向：What I Do 四个方向 + 「如果你有一个值得实现的想法」邀请。
