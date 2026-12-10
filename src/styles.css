@@ -709,7 +709,6 @@ a.project-media:hover img { transform: scale(1.024); }
 }
 
 .about-figure { margin-top: clamp(40px, 6vw, 80px); }
-.about-figure--close { max-width: 860px; margin-top: clamp(48px, 7vw, 96px); }
 .about-figure img {
   width: 100%;
   height: auto;

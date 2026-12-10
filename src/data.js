@@ -171,13 +171,6 @@ export const about = {
     left: 'FIG. 02',
     right: '山脊 · 2026'
   },
-  // About 收尾图：山顶举旗，原色，只压了旗面的红
-  closeFigure: {
-    image: 'assets/ridge-flag.jpg',
-    alt: 'LXT 站在山顶的岩石上举着一面白旗，脚下是层叠的山谷',
-    left: 'FIG. 03',
-    right: '山顶 · 2026'
-  },
   themes: [
     { num: '01', title: 'AI &amp; Technology', desc: '持续试验新的模型与工具，把 AI 当作创作与工程的一部分。' },
     { num: '02', title: 'Reading &amp; Thinking', desc: '长期阅读思想类文本，关心概念如何被建立、又如何被推导。' },
