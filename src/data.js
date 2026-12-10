@@ -48,9 +48,9 @@ export const hero = {
 
 export const projectsSection = {
   num: '01',
-  eyebrow: 'Selected Projects',
+  eyebrow: 'Selected Work',
   eyebrowCn: '精选作品',
-  title: 'Selected <em>Projects</em>',
+  title: 'Selected <em>Work</em>',
   intro: '三个正在生长的真实产品。它们分别关于思想、政策与数据 —— 共同点是：都从一句话的想法开始，被做成了可以使用的东西。'
 };
 
@@ -149,9 +149,9 @@ export const practice = {
 
 export const about = {
   num: '03',
-  eyebrow: 'About &amp; Life',
+  eyebrow: 'Life',
   eyebrowCn: '关于与生活',
-  title: 'About <em>&amp; Life</em>',
+  title: 'About <em>Life</em>',
   paragraphs: [
     '我是一名独立 AI Builder，关注人工智能、产品创新、思想研究与个人成长。',
     '我享受从一个模糊的想法出发，通过研究、设计与技术实现，将它逐步转化为真实产品的过程。',

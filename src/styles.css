@@ -915,19 +915,21 @@ a.project-media:hover img { transform: scale(1.024); }
   }
 
   .nav-toggle { display: inline-flex; }
+  /* 抽屉式菜单：高度由内容决定，不再铺满全屏 */
   .nav {
     position: fixed;
     top: var(--header-h);
-    bottom: 0;
     left: 0;
     right: 0;
     z-index: 99;
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    padding: 8px var(--gutter) 40px;
+    padding: 4px var(--gutter) 20px;
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: 0 18px 30px -24px rgba(23, 22, 20, .45);
+    max-height: calc(100vh - var(--header-h));
     overflow-y: auto;
     overscroll-behavior: contain;
     opacity: 0;
@@ -936,11 +938,18 @@ a.project-media:hover img { transform: scale(1.024); }
     transition: opacity .35s var(--ease), transform .35s var(--ease);
   }
   body.nav-open { overflow: hidden; }
+  /* 抽屉下方压一层浅色蒙版，避免正文被切断的那一行正好贴着菜单边缘 */
+  body.nav-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    background: rgba(23, 22, 20, .14);
+  }
   body.nav-open .nav { opacity: 1; transform: none; pointer-events: auto; }
   .nav::after {
     content: "Independent AI Builder · 2026";
-    margin-top: auto;
-    padding-top: 28px;
+    margin-top: 16px;
     font-size: 10px;
     letter-spacing: .2em;
     text-transform: uppercase;
@@ -948,7 +957,7 @@ a.project-media:hover img { transform: scale(1.024); }
   }
   .nav a {
     width: 100%;
-    padding: 16px 0;
+    padding: 15px 0;
     font-family: var(--serif);
     font-size: 21px;
     letter-spacing: 0;
