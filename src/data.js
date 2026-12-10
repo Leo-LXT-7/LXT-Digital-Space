@@ -26,9 +26,8 @@ export const site = {
 
 export const nav = [
   { label: 'Home', href: '#top' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'About &amp; Life', href: '#about' },
-  { label: 'Contact', href: '#contact' }
+  { label: 'Work', href: '#projects' },
+  { label: 'Life', href: '#about' }
 ];
 
 export const hero = {
