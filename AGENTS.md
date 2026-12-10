@@ -99,7 +99,7 @@ git push
 
 ## 9. 命名规范
 
-- 资源文件 kebab-case：`thinking-lab-cover.jpg`、`life-ridge.jpg`。响应式变体后缀 `-1600`：`thinking-lab-cover-1600.jpg`。
+- 资源文件 kebab-case：`thinking-lab-cover.jpg`、`life-river.jpg`。响应式变体后缀 `-1600`：`thinking-lab-cover-1600.jpg`。
 - 项目封面固定 3200×2000（16:10），变体 1600×1000；分享图 1200×630；人像保持原始长宽比，不裁切变形。
 - `src/data.js` 中的 `id` 决定锚点 `#project-<id>`，必须与 `title` 语义一致、全小写短横线。
 - CSS 采用 block / block-element / `is-` 状态三段式：`.hero-figure`、`.hero-photo`、`.project-status.is-building`。
