@@ -1,6 +1,6 @@
 # LXT Digital Space
 
-一个独立 AI Builder 的个人数字空间 —— 单页、静态、零运行时依赖。
+一个独立 AI Builder 的个人数字空间 —— 静态、零运行时依赖，一个首页加一间「门后的房间」。
 
 **线上地址：https://lxt-digital-space.pages.dev/**
 
@@ -28,6 +28,8 @@
 | About & Life | `#about` | 自我陈述、Now 小档案、可点击的「门」插画、两张生活摄影 |
 | Contact | `#contact` | 联系渠道、合作方向 |
 
+About 区右侧那扇门通向一间独立的房间：`/life.html`，十二张生活卡片悬在云海之上，可拖动环视、点击聚焦。它跑 Three.js，视觉语言与首页刻意不同（冷灰蓝天 / 纸白卡片），属于「门后的另一个次元」。
+
 ## 技术栈
 
 原生 HTML / CSS / JS，配一个约 300 行的 Node 构建脚本。**没有任何 npm 依赖。**
@@ -37,11 +39,15 @@ src/data.js       内容（唯一数据源）
 src/template.html 结构（{{TOKEN}} 占位）
 src/styles.css    样式（设计 token 在 :root）
 src/main.js       交互（滚动状态、菜单、淡入、复制）
+src/life/life.html  生活子页（Three.js 场景，样式与脚本内联，独立视觉语言）
         ↓  node build.mjs
-dist/index.html   单文件产物：CSS/JS/字体全部内联
-dist/assets/*     图片
+dist/index.html   首页产物：CSS/JS/字体全部内联
+dist/life.html    生活页产物：引用 assets/ 下的 three 与媒体
+dist/assets/*     图片、视频、three.module.min.js
 dist/_headers     Cloudflare 缓存与安全头
 ```
+
+首页依旧零依赖、单文件自包含（字体 base64 内联，约 254 KB）。唯一引入的运行时库是 `three.module.min.js`（r160，MIT，670 KB），只在 `/life.html` 加载，首页不请求它。媒体和它都走 `assets/` 的内容哈希指纹。
 
 为什么不用 React + Vite：这个站点只有五个区块、三段结构化数据，引入构建链带来的复杂度大于收益。产物是单文件 HTML，可以直接丢到任意静态托管；而内容层是纯数据对象，将来真要迁到 Astro 或 Vite，`src/data.js` 可以原样搬走。
 
@@ -104,7 +110,7 @@ push 到 `main` 后约 45–50 秒自动上线。
 
 构建会自动生成 `dist/_headers`，原则是「HTML 回源校验、静态资源长缓存」：
 
-- `/`、`/index.html`：`max-age=0, must-revalidate` —— 内容一改立刻生效；
+- `/`、`/index.html`、`/life`、`/life.html`：`max-age=0, must-revalidate` —— 内容一改立刻生效；
 - `/assets/*`：`max-age=31536000, immutable` —— 图片走边缘缓存，首字节稳定；
 - 同时附带 `X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options`、`Permissions-Policy`、`COOP`。
 
@@ -139,4 +145,5 @@ push 到 `main` 后约 45–50 秒自动上线。
 ## 许可
 
 字体：Newsreader、Inter、Noto Serif SC 均为 SIL Open Font License 1.1。
-产品截图版权归各产品所有，仅用于本站作品展示。
+Three.js r160：MIT。
+产品截图与生活摄影版权归本人或各产品所有，仅用于本站展示。

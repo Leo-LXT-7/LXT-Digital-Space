@@ -172,11 +172,11 @@ export const about = {
     left: '河谷',
     right: '2026'
   },
-  // 右侧的「云端楼梯 + 一扇门」：整块可点，指向生活专页（页面待建，先留占位 href）
+  // 右侧的「云端楼梯 + 一扇门」：整块可点，指向生活子页 dist/life.html
   door: {
-    href: '#life',
+    href: 'life.html',
     label: '推门看看',
-    aria: '推门看看：进入生活页面（建设中）'
+    aria: '推门看看：进入 LIFE 云上空间'
   },
   quote: 'Keep it simple.<br>Make it beautiful.',
   quoteCn: '保持简单，做得好看。',

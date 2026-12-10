@@ -244,9 +244,8 @@ for (const entry of fs.readdirSync(R('assets'), { withFileTypes: true })) {
   const hash = crypto.createHash('sha1').update(fs.readFileSync(R('assets', entry.name))).digest('hex').slice(0, 8);
   fingerprint.set(entry.name, `${entry.name}?v=${hash}`);
 }
-html = html.replace(/assets\/([\w.\-]+\.(?:jpg|jpeg|png|svg|webp|ico|woff2?|mp4))(?!\?)/g, (m, name) =>
-  fingerprint.has(name) ? `assets/${fingerprint.get(name)}` : m
-);
+const fpRe = /assets\/([\w.\-]+\.(?:jpg|jpeg|png|svg|webp|ico|woff2?|mp4|js))(?!\?)/g;
+html = html.replace(fpRe, (m, name) => (fingerprint.has(name) ? `assets/${fingerprint.get(name)}` : m));
 
 /* ---------------- write ---------------- */
 fs.mkdirSync(R('dist'), { recursive: true });
@@ -258,6 +257,24 @@ for (const entry of fs.readdirSync(R('assets'), { withFileTypes: true })) {
   if (!entry.isFile()) continue;
   fs.copyFileSync(R('assets', entry.name), R('dist/assets', entry.name));
 }
+
+/* ---------------- 生活子页 dist/life.html ----------------
+ * 独立的 Three.js 云上空间。与首页不同：不内联字体、不内联脚本，
+ * three 与媒体都走 assets/（同样吃内容指纹），页面本身每次回源校验。
+ */
+const lifeTemplate = fs.readFileSync(R('src/life/life.html'), 'utf8');
+let lifeHtml = lifeTemplate.replace(fpRe, (m, name) => (fingerprint.has(name) ? `assets/${fingerprint.get(name)}` : m));
+
+const lifeLeftover = lifeHtml.match(/\{\{[A-Z0-9_]+\}\}/g);
+if (lifeLeftover) console.warn('! unresolved tokens (life):', lifeLeftover.join(', '));
+
+const lifeMissing = [...lifeHtml.matchAll(/assets\/([\w.\-]+\.(?:jpg|jpeg|png|svg|webp|ico|woff2?|mp4|js))/g)]
+  .map((m) => m[1])
+  .filter((n, i, a) => a.indexOf(n) === i)
+  .filter((n) => !fs.existsSync(R('assets', n)));
+if (lifeMissing.length) console.warn('! missing life assets:', lifeMissing.join(', '));
+
+fs.writeFileSync(R('dist/life.html'), lifeHtml, 'utf8');
 
 const kb = (n) => (n / 1024).toFixed(0) + ' KB';
 
@@ -277,9 +294,16 @@ const headers = `# 由 build.mjs 生成；Cloudflare Pages 读取 \`_headers\`
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/life
+  Cache-Control: public, max-age=0, must-revalidate
+
+/life.html
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `;
 fs.writeFileSync(R('dist/_headers'), headers, 'utf8');
 console.log('built dist/index.html  ' + kb(Buffer.byteLength(html)) + '  (fonts ' + kb(fontBytes) + ' raw)');
+console.log('built dist/life.html   ' + kb(Buffer.byteLength(lifeHtml)));
 console.log('projects:', projects.length, '| channels configured:', configured.length, '| siteUrl:', siteUrl || '(none)');
