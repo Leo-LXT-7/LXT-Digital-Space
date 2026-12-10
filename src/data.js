@@ -163,11 +163,12 @@ export const about = {
     date: '2026.12',
     items: ['把 Football Edge 从监测做到可视化', '读黑格尔《逻辑学》，做概念笔记', '为初中生写英语学习材料']
   },
-  // About 之后的一张生活照；竖构图 4:5
+  // About 之后的一张生活照：4:5 竖构图，放在座右铭右侧的小卡片里
   figure: {
     image: 'assets/life-river.jpg',
     alt: 'LXT 坐在横跨河谷的倒木上，四周是茂密的林木与碧绿的河水',
-    left: '河谷 · 2026'
+    left: '河谷',
+    right: '2026'
   },
   themes: [
     { num: '01', title: 'AI &amp; Technology', desc: '持续试验新的模型与工具，把 AI 当作创作与工程的一部分。' },
@@ -175,8 +176,8 @@ export const about = {
     { num: '03', title: 'Learning &amp; Growth', desc: '英语学习与教学，是我理解世界的另一种方式。' },
     { num: '04', title: 'Life &amp; Exploration', desc: '在城市日常里找素材：街道、书店、球场。' }
   ],
-  quote: 'Keep it simple.<br>Make it beautiful.<br>Ship fast.',
-  quoteCn: '保持简单，做得好看，快速上线。',
+  quote: 'Keep it simple.<br>Make it beautiful.',
+  quoteCn: '保持简单，做得好看。',
   signature: 'LXT'
 };
 

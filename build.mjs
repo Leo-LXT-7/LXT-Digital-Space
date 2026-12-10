@@ -223,6 +223,7 @@ const tokens = {
   ABOUT_IMAGE: about.figure.image,
   ABOUT_IMAGE_ALT: about.figure.alt,
   ABOUT_FIG_LEFT: about.figure.left,
+  ABOUT_FIG_RIGHT: about.figure.right,
   THEMES_HTML: themesHtml,
   ABOUT_QUOTE: about.quote,
   ABOUT_QUOTE_CN: about.quoteCn,

@@ -133,15 +133,17 @@
 {{THEMES_HTML}}
         </ul>
       </div>
-      <figure class="about-figure">
-        <img src="{{ABOUT_IMAGE}}" alt="{{ABOUT_IMAGE_ALT}}" width="1080" height="1345" loading="lazy" decoding="async">
-        <figcaption><span>{{ABOUT_FIG_LEFT}}</span></figcaption>
-      </figure>
       <div class="about-quote">
         <blockquote>
           <p>{{ABOUT_QUOTE}}</p>
           <footer><span class="quote-cn">{{ABOUT_QUOTE_CN}}</span><span class="quote-sig">— {{ABOUT_SIGNATURE}}</span></footer>
         </blockquote>
+        <figure class="about-card">
+          <div class="about-card-photo">
+            <img src="{{ABOUT_IMAGE}}" alt="{{ABOUT_IMAGE_ALT}}" width="1080" height="1345" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>{{ABOUT_FIG_LEFT}}</span><span>{{ABOUT_FIG_RIGHT}}</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
