@@ -45,7 +45,7 @@ node build.mjs
 判据：
 
 - 输出无 `! unresolved tokens`、无 `! missing font`；
-- 打印的 HTML 体积不超过 280 KB（当前基线约 258 KB，其中内联字体 156 KB）；
+- 打印的 HTML 体积不超过 280 KB（当前基线约 260 KB，其中内联字体 156 KB）；
 - `dist/index.html` 中同一资源只出现一种 `?v=<hash>` 值，且 hash 与 `assets/` 内文件当前内容一致。
 
 按改动类型追加：

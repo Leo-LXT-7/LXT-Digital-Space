@@ -51,7 +51,7 @@ export const projectsSection = {
   eyebrow: 'Selected Work',
   eyebrowCn: '精选作品',
   title: 'Selected <em>Work</em>',
-  intro: '三个正在生长的真实产品。它们分别关于思想、政策与数据 —— 共同点是：都从一句话的想法开始，被做成了可以使用的东西。'
+  intro: '三个正在生长的产品：思想、政策与数据。'
 };
 
 export const projects = [
@@ -60,6 +60,7 @@ export const projects = [
     index: '01',
     title: 'The Thinking Lab',
     subtitle: '双语思想与学习平台',
+    summary: '以人物为线索，边读思想边练语言。',
     description:
       '融合伟大人物思想研究、双语阅读与英语学习的数字内容产品，让用户在探索思想的同时提升语言能力。',
     coverImage: 'assets/thinking-lab-cover.jpg',
@@ -78,6 +79,7 @@ export const projects = [
     index: '02',
     title: '读政',
     subtitle: '政策文献深度解读与思想研究平台',
+    summary: '把政策文件拆成可检索、可追溯的认知地图。',
     description:
       '将高度抽象的政策文献转化为结构化、可理解、具有实践参考价值的数字内容，连接政策理解、思想研究与治理实践。',
     coverImage: 'assets/duzheng-cover.jpg',
@@ -96,6 +98,7 @@ export const projects = [
     index: '03',
     title: 'Football Edge',
     subtitle: '足球市场数据监测与可视化平台',
+    summary: '用多源数据观察市场情绪与定价的背离。',
     description:
       '通过多源数据采集、市场情绪监测及可视化分析，观察大众情绪与市场定价之间的背离现象。',
     coverImage: 'assets/football-edge-cover.jpg',

@@ -38,34 +38,28 @@ const projectsHtml = projects
     const isLink = p.status === 'live' && p.liveUrl;
     const small = p.coverImage.replace(/\.jpg$/, '-1600.jpg');
     const srcset = fs.existsSync(R(small))
-      ? ` srcset="${small} 1600w, ${p.coverImage} 3200w" sizes="(max-width: 860px) 92vw, 1180px"`
+      ? ` srcset="${small} 1600w, ${p.coverImage} 3200w" sizes="(max-width: 860px) 88vw, 30vw"`
       : '';
     const media = `<img src="${p.coverImage}"${srcset} alt="${p.coverAlt}" width="1600" height="1000" loading="lazy" decoding="async">`;
-    const status = `<span class="project-status${p.status === 'building' ? ' is-building' : ''}">${p.statusLabel}</span>`;
-    const mediaWrap = isLink
-      ? `<a class="project-media" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${p.title}（新窗口）">\n          ${media}\n          ${status}\n        </a>`
-      : `<div class="project-media is-static">\n          ${media}\n          ${status}\n        </div>`;
-    const cta = isLink
-      ? `<a class="project-cta link-quiet" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">访问产品<span class="arrow" aria-hidden="true">↗</span></a>`
-      : `<span class="project-cta is-muted">建设中 · 访问地址待公布</span>`;
-    const highlights = p.highlights.map((h) => `<li>${h}</li>`).join('\n              ');
-    return `        <article class="project" id="project-${p.id}">
-        ${mediaWrap}
-        <div class="project-body">
-          <div class="project-head">
-            <span class="project-index">${p.index}</span>
-            <h3 class="project-title">${p.title}</h3>
-            <p class="project-sub">${p.subtitle}</p>
+    const body = `<div class="work-card-media">
+            ${media}
           </div>
-          <div class="project-detail">
-            <p class="project-desc">${p.description}</p>
-            <ul class="project-highlights">
-              ${highlights}
-            </ul>
-            ${cta}
-          </div>
-        </div>
-      </article>`;
+          <div class="work-card-body">
+            <div class="work-card-meta">
+              <span class="work-card-idx">${p.index}</span>
+              <span class="work-card-state${isLink ? '' : ' is-building'}">${p.statusLabel}</span>
+            </div>
+            <h3 class="work-card-title">${p.title}</h3>
+            <p class="work-card-sub">${p.subtitle}</p>
+            <p class="work-card-desc">${p.summary}</p>
+          </div>`;
+    const open = isLink
+      ? `<a class="work-card" id="project-${p.id}" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${p.title}（新窗口）">`
+      : `<div class="work-card is-static" id="project-${p.id}">`;
+    const close = isLink ? '</a>' : '</div>';
+    return `        ${open}
+          ${body}
+        ${close}`;
   })
   .join('\n');
 

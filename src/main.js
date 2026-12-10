@@ -46,7 +46,7 @@
     '.hero-copy > *',
     '.hero-figure',
     '.section-head',
-    '.project',
+    '.work-card',
     '.capability',
     '.practice-note',
     '.about-text p',
