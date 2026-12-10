@@ -708,7 +708,8 @@ a.project-media:hover img { transform: scale(1.024); }
   background: var(--line-strong);
 }
 
-.about-figure { margin-top: clamp(40px, 6vw, 80px); }
+/* 竖构图照片：收窄成一版图版，避免 4:5 通栏后过高打断节奏 */
+.about-figure { max-width: 560px; margin-top: clamp(40px, 6vw, 80px); }
 .about-figure img {
   width: 100%;
   height: auto;

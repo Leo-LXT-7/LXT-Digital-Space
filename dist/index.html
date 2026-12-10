@@ -744,7 +744,8 @@ a.project-media:hover img { transform: scale(1.024); }
   background: var(--line-strong);
 }
 
-.about-figure { margin-top: clamp(40px, 6vw, 80px); }
+/* 竖构图照片：收窄成一版图版，避免 4:5 通栏后过高打断节奏 */
+.about-figure { max-width: 560px; margin-top: clamp(40px, 6vw, 80px); }
 .about-figure img {
   width: 100%;
   height: auto;
@@ -1235,8 +1236,8 @@ a.project-media:hover img { transform: scale(1.024); }
         </ul>
       </div>
       <figure class="about-figure">
-        <img src="assets/life-ridge.jpg?v=aebc722b" srcset="assets/life-ridge.jpg?v=aebc722b 1600w, assets/life-ridge-2400.jpg?v=acabcca4 2400w" sizes="(max-width: 860px) 92vw, 1240px" alt="LXT 坐在山脊的岩石上，日落前的天空" width="1600" height="1067" loading="lazy" decoding="async">
-        <figcaption><span>FIG. 02</span><span>山脊 · 2026</span></figcaption>
+        <img src="assets/life-river.jpg?v=a2491977" alt="LXT 坐在横跨河谷的倒木上，四周是茂密的林木与碧绿的河水" width="1080" height="1345" loading="lazy" decoding="async">
+        <figcaption><span>河谷 · 2026</span></figcaption>
       </figure>
       <div class="about-quote">
         <blockquote>
