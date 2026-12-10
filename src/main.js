@@ -50,7 +50,7 @@
     '.capability',
     '.practice-note',
     '.about-text p',
-    '.about-themes li',
+    '.about-door',
     '.about-quote',
     '.contact-title',
     '.contact-cn',

@@ -172,12 +172,12 @@ export const about = {
     left: '河谷',
     right: '2026'
   },
-  themes: [
-    { num: '01', title: 'AI &amp; Technology', desc: '持续试验新的模型与工具，把 AI 当作创作与工程的一部分。' },
-    { num: '02', title: 'Reading &amp; Thinking', desc: '长期阅读思想类文本，关心概念如何被建立、又如何被推导。' },
-    { num: '03', title: 'Learning &amp; Growth', desc: '英语学习与教学，是我理解世界的另一种方式。' },
-    { num: '04', title: 'Life &amp; Exploration', desc: '在城市日常里找素材：街道、书店、球场。' }
-  ],
+  // 右侧的「云端楼梯 + 一扇门」：整块可点，指向生活专页（页面待建，先留占位 href）
+  door: {
+    href: '#life',
+    label: '推门看看',
+    aria: '推门看看：进入生活页面（建设中）'
+  },
   quote: 'Keep it simple.<br>Make it beautiful.',
   quoteCn: '保持简单，做得好看。',
   signature: 'LXT'

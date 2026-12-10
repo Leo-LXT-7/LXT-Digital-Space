@@ -25,7 +25,7 @@
 | Hero | `#top` | 定位语「From Ideas to Reality.」、主行动按钮、人像小卡片 |
 | Selected Projects | `#projects` | 三个真实产品，编号 01–03，带真实截图与状态 |
 | What I Do | `#practice` | 四个能力方向：数字产品、AI 应用、数据可视化、知识系统 |
-| About & Life | `#about` | 自我陈述、Now 小档案、四个关注主题、两张生活摄影 |
+| About & Life | `#about` | 自我陈述、Now 小档案、可点击的「门」插画、两张生活摄影 |
 | Contact | `#contact` | 联系渠道、合作方向 |
 
 ## 技术栈

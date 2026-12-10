@@ -129,9 +129,24 @@
             </ul>
           </div>
         </div>
-        <ul class="about-themes">
-{{THEMES_HTML}}
-        </ul>
+        <a class="about-door" href="{{ABOUT_DOOR_HREF}}" aria-label="{{ABOUT_DOOR_ARIA}}">
+          <svg class="door-art" viewBox="0 0 300 250" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <g class="door-cloud door-cloud--far" fill="none" stroke="currentColor">
+                <path d="M136 74 a8 8 0 0 1 3-15 a10 10 0 0 1 19-3 a7 7 0 0 1 9 4 a7 7 0 0 1 0 12 z" />
+              </g>
+              <g class="door-cloud" fill="none" stroke="currentColor">
+                <path d="M74 120 a11 11 0 0 1 3-21 a14 14 0 0 1 26-4 a10 10 0 0 1 13 5 a8 8 0 0 1 0 16 z" />
+              </g>
+              <path class="door-steps" d="M26 224 H50 V207 H74 V190 H98 V173 H122 V156 H146 V139 H170 V122 H194 V105 H240" />
+              <g class="door-frame" fill="none" stroke="currentColor">
+                <path d="M196 105 V42 H232 V105" />
+                <circle class="door-knob" cx="225.5" cy="78" r="1.7" fill="currentColor" stroke="none" />
+              </g>
+            </g>
+          </svg>
+          <span class="about-door-cap"><span>{{ABOUT_DOOR_LABEL}}</span><span class="arrow" aria-hidden="true">↗</span></span>
+        </a>
       </div>
       <div class="about-quote">
         <blockquote>

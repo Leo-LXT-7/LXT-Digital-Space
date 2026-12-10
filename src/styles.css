@@ -588,35 +588,43 @@ a.work-card:hover .work-card-title { color: var(--accent-ink); }
   max-width: 34ch;
 }
 
-.about-themes { border-top: 1px solid var(--line); }
-.about-themes li {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  gap: 12px;
-  padding: 17px 0;
-  border-bottom: 1px solid var(--line);
+.about-door {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  align-self: center;
+  justify-self: center;
+  color: var(--ink-soft);
 }
-.theme-num {
-  font-size: 10px;
-  letter-spacing: .12em;
-  color: var(--accent);
-  padding-top: 4px;
-  font-variant-numeric: tabular-nums;
-}
-.theme-title {
-  font-size: 13.5px;
-  letter-spacing: .04em;
-  color: var(--ink);
-}
-.theme-desc {
-  grid-column: 2;
-  margin-top: 5px;
-  font-size: 13px;
-  line-height: 1.75;
+.about-door .door-art { display: block; width: 100%; height: auto; }
+.about-door .door-cloud {
   color: var(--ink-2);
-  max-width: 34ch;
+  opacity: .55;
+  transition: opacity .5s var(--ease);
 }
+.about-door .door-cloud--far { opacity: .32; }
+.about-door .door-frame { color: var(--ink); transition: color .4s var(--ease); }
+.about-door .door-knob { color: var(--accent); }
 
+.about-door-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+  transition: color .35s var(--ease);
+}
+.about-door-cap .arrow { transition: transform .4s var(--ease); }
+.about-door:hover .about-door-cap,
+.about-door:focus-visible .about-door-cap { color: var(--accent-ink); }
+.about-door:hover .about-door-cap .arrow,
+.about-door:focus-visible .about-door-cap .arrow { transform: translate(2px, -2px); }
+.about-door:hover .door-frame,
+.about-door:focus-visible .door-frame { color: var(--accent-ink); }
+.about-door:hover .door-cloud { opacity: .72; }
+.about-door:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
 .about-now {
   margin-top: clamp(28px, 3.4vw, 42px);
   padding-top: 18px;
@@ -935,7 +943,7 @@ a.work-card:hover .work-card-title { color: var(--accent-ink); }
   .capability-desc { grid-column: 2; margin-top: 8px; }
 
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .about-themes { margin-top: 8px; }
+  .about-door { max-width: 262px; justify-self: start; }
   .about-quote { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-card { max-width: 268px; }
   .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }

@@ -75,15 +75,7 @@ const practiceHtml = practice.items
 
 const aboutParagraphs = about.paragraphs.map((p) => `          <p>${p}</p>`).join('\n');
 
-const themesHtml = about.themes
-  .map(
-    (t) => `          <li>
-            <span class="theme-num">${t.num}</span>
-            <span class="theme-title">${t.title}</span>
-            <p class="theme-desc">${t.desc}</p>
-          </li>`
-  )
-  .join('\n');
+
 
 const configured = contact.channels.filter((c) => c.value);
 const channelsHtml = configured.length
@@ -218,7 +210,9 @@ const tokens = {
   ABOUT_IMAGE_ALT: about.figure.alt,
   ABOUT_FIG_LEFT: about.figure.left,
   ABOUT_FIG_RIGHT: about.figure.right,
-  THEMES_HTML: themesHtml,
+  ABOUT_DOOR_HREF: about.door.href,
+  ABOUT_DOOR_LABEL: about.door.label,
+  ABOUT_DOOR_ARIA: about.door.aria,
   ABOUT_QUOTE: about.quote,
   ABOUT_QUOTE_CN: about.quoteCn,
   ABOUT_SIGNATURE: about.signature,
