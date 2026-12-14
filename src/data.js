@@ -219,7 +219,7 @@ export const contact = {
   // 邮件：mailto + 预填问题清单，降低沟通门槛
   email: {
     label: 'Email Me',
-    value: '1317365184@qq.com',
+    value: 'leixianteng@outlook.com',
     subject: 'Project Inquiry — LXT Digital Space',
     body: [
       'What I want to build:',
