@@ -273,19 +273,23 @@ function roundRect(g, x, y, w, h, r){
 }
 
 const CARDS = [
-  { title:'家人',        sub:'秋日的红杉',        az:-150, el:  9, fy:0.32, img:'assets/life-family.jpg?v=91c13fed', c1:'#a9cae8', c2:'#e4eef7', c3:'#7ba5c9' },
-  { title:'书桌与逻辑学', sub:'Science of Logic', az:-120, el:-11, c1:'#d9c8ac', c2:'#f3ece1', c3:'#b39d7c' },
-  { title:'城市散步',    sub:'西乡塘 · 傍晚',     az:-90,  el: 11, c1:'#c9bde0', c2:'#efebf6', c3:'#9c8ec0' },
-  { title:'AI 试验台',   sub:'一个人在折腾',     az:-60,  el: -6, c1:'#c3cde0', c2:'#eef1f7', c3:'#8e9cba' },
-  { title:'英语课',      sub:'一对一 · 初中',     az:-30,  el: 10, c1:'#b8d8c8', c2:'#eaf4ee', c3:'#7fa98f' },
+  { title:'家人',        sub:'秋日的红杉',        az:-157.5, el:  9, fy:0.32, img:'assets/life-family.jpg?v=91c13fed', c1:'#a9cae8', c2:'#e4eef7', c3:'#7ba5c9' },
+  { title:'书桌与逻辑学', sub:'Science of Logic', az:-135,  el:-11, c1:'#d9c8ac', c2:'#f3ece1', c3:'#b39d7c' },
+  { title:'猫',          sub:'翻着肚皮 · 午后',   az:-112.5, el: -4, img:'assets/life-cat.jpg?v=96fe4dff', c1:'#e7dcc7', c2:'#f7f2e8', c3:'#c6b28f' },
+  { title:'城市散步',    sub:'西乡塘 · 傍晚',     az:-90,   el: 11, c1:'#c9bde0', c2:'#efebf6', c3:'#9c8ec0' },
+  { title:'卫城',        sub:'雅典 · 石柱与光',   az:-67.5, el: 10, img:'assets/life-athens.jpg?v=8dfd0996', c1:'#c8c4b4', c2:'#f0ede4', c3:'#96a7bd' },
+  { title:'AI 试验台',   sub:'一个人在折腾',     az:-45,   el: -6, c1:'#c3cde0', c2:'#eef1f7', c3:'#8e9cba' },
+  { title:'英语课',      sub:'一对一 · 初中',     az:-22.5, el: 10, c1:'#b8d8c8', c2:'#eaf4ee', c3:'#7fa98f' },
   { video:true, img:'assets/life-alice.jpg?v=9b7ffc3d', vsrc:'assets/life-alice.mp4?v=8540d9aa',
     title:'For Alice',   sub:'练琴房 · 29s',     az:  0,  el: -2, c1:'#b9cde0', c2:'#f7f0e4', c3:'#93a9bf' },
-  { title:'健身房',      sub:'每周三次',         az: 30,  el: 12, fy:0.28, img:'assets/life-gym.jpg?v=4c30db88', c1:'#eccfba', c2:'#f9efe6', c3:'#cf9c76' },
+  { title:'健身房',      sub:'每周三次',         az: 22.5, el: 12, fy:0.28, img:'assets/life-gym.jpg?v=4c30db88', c1:'#eccfba', c2:'#f9efe6', c3:'#cf9c76' },
   { video:true, img:'assets/life-pingfan.jpg?v=15fd3ca0', vsrc:'assets/life-pingfan.mp4?v=c9c034c5',
-    title:'平凡之路',    sub:'夜色里的弹唱 · 27s', az: 60, el: -8, c1:'#c9d6e6', c2:'#f2f6fa', c3:'#8fa3ba' },
-  { title:'弹唱',        sub:'一把木吉他',       az: 90,  el: 11, fy:0.42, img:'assets/life-guitar.jpg?v=a591bd18', c1:'#b7bfd0', c2:'#e9ecf3', c3:'#7f889c' },
-  { title:'山顶',        sub:'天快亮的时候',     az:120,  el: -4, fy:0.50, img:'assets/life-summit.jpg?v=9229474a', c1:'#b4d0e4', c2:'#eaf2f8', c3:'#84a8c2' },
-  { title:'旧书与笔记',  sub:'划满线的书',       az:150,  el: 11, c1:'#d3c6b3', c2:'#f2ece2', c3:'#ab9a83' },
+    title:'平凡之路',    sub:'夜色里的弹唱 · 27s', az: 45, el: -8, c1:'#c9d6e6', c2:'#f2f6fa', c3:'#8fa3ba' },
+  { title:'弹唱',        sub:'一把木吉他',       az: 67.5, el: 11, fy:0.42, img:'assets/life-guitar.jpg?v=a591bd18', c1:'#b7bfd0', c2:'#e9ecf3', c3:'#7f889c' },
+  { title:'露营',        sub:'草地 · 一桌瓜果',   az: 90,   el:  8, img:'assets/life-camp.jpg?v=111cc87f', c1:'#cdd8b9', c2:'#f0f3e6', c3:'#93a878' },
+  { title:'徒步',        sub:'云里的一段山脊',    az:112.5, el: -7, img:'assets/life-ridge.jpg?v=28305a86', c1:'#c6d6d2', c2:'#eef4f2', c3:'#87a49c' },
+  { title:'山顶',        sub:'天快亮的时候',     az:135,  el: -4, fy:0.50, img:'assets/life-summit.jpg?v=9229474a', c1:'#b4d0e4', c2:'#eaf2f8', c3:'#84a8c2' },
+  { title:'旧书与笔记',  sub:'划满线的书',       az:157.5, el: 11, c1:'#d3c6b3', c2:'#f2ece2', c3:'#ab9a83' },
   { title:'看展',        sub:'蝴蝶与沙发',      az:180,  el: -9, fy:0.5, c1:'#e6c9b6', c2:'#f7efe6', c3:'#c08a6e', img:'assets/life-gallery.jpg?v=e240b309' }
 ];
 

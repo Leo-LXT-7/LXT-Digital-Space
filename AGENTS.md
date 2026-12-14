@@ -111,7 +111,7 @@ git push
 
 - 源文件只有 `src/life/life.html`（结构、样式、脚本内联在一个文件里）；`build.mjs` 只对它做资源指纹替换，不拼接首页 CSS、不内联字体。
 - 它自带一套独立视觉语言：冷灰蓝天 `#eef2f7`、墨 `#1e2833`、纸白卡片，语义是「门后的另一次元」。不得把首页的纸色/深绿套进来，也不得把这套蓝带回首页。
-- 媒体固定为 `assets/life-*.jpg` / `assets/life-*.mp4`（5 图 + 2 视频），改图同名覆盖后必须重新 build。
+- 媒体固定为 `assets/life-*.jpg` / `assets/life-*.mp4`（11 图 + 2 视频），改图同名覆盖后必须重新 build。卡片图按 4:4 裁切（纹理图框 464×420），补新卡时同步在 `CARDS` 里按 22.5° 步进调整 `az`，否则会叠卡。
 - Three.js 只允许 `assets/three.module.min.js`（r160，MIT）。必须保留 `#fallback`（无 WebGL 降级）与 `#veil` 开场遮罩。
 - 视频必须保持 `preload="none"`、点击后才加载；不得改为自动预载或自动播放。
 - 页面唯一入口是首页 About 区的门：`src/data.js` 的 `about.door.href = 'life.html'`。改入口只改这里。
