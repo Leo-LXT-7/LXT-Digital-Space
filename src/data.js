@@ -229,7 +229,7 @@ export const contact = {
     ]
   },
   // X 账号：value 与 href 都为空时不渲染按钮（不编造用户名）
-  x: { label: 'Find Me on X', value: '', href: '' },
+  x: { label: 'Find Me on X', value: '@lxtbuilds', href: 'https://x.com/lxtbuilds' },
   openFor: [
     'Freelance development',
     'MVP collaborations',
