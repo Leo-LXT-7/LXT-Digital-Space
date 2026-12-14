@@ -1,6 +1,6 @@
 /* ==========================================================================
    LXT Digital Space — interactions
-   轻量、克制：滚动状态、移动端菜单、进入淡入、章节高亮、联系渠道复制
+   轻量、克制：滚动状态、移动端菜单、进入淡入、章节高亮
    ========================================================================== */
 (function () {
   'use strict';
@@ -9,6 +9,7 @@
   var header = document.querySelector('[data-header]');
   var body = document.body;
   var toggle = document.querySelector('.nav-toggle');
+  var toggleText = toggle ? toggle.querySelector('.nav-toggle-text') : null;
   var nav = document.getElementById('primary-nav');
 
   /* ---------- header scrolled state ---------- */
@@ -27,11 +28,15 @@
   function closeNav() {
     body.classList.remove('nav-open');
     if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (toggle) toggle.setAttribute('aria-label', 'Open menu');
+    if (toggleText) toggleText.textContent = 'Menu';
   }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = body.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (toggleText) toggleText.textContent = open ? 'Close' : 'Menu';
     });
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) closeNav();
@@ -47,15 +52,17 @@
     '.hero-figure',
     '.section-head',
     '.work-card',
-    '.capability',
-    '.practice-note',
+    '.service',
+    '.services-cta',
+    '.process-head',
+    '.process-step',
     '.about-text p',
+    '.about-pillars',
     '.about-door',
     '.about-quote',
     '.contact-title',
-    '.contact-cn',
-    '.contact-channels',
-    '.contact-pending',
+    '.contact-copy',
+    '.contact-actions',
     '.contact-side'
   ];
 
@@ -100,29 +107,4 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { spy.observe(s); });
   }
-
-  /* ---------- copy contact channel ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var value = btn.getAttribute('data-copy');
-      var label = btn.querySelector('.channel-copy');
-      var done = function () {
-        if (!label) return;
-        var original = label.textContent;
-        label.textContent = '已复制';
-        setTimeout(function () { label.textContent = original; }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = value;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (err) {}
-        document.body.removeChild(ta);
-        done();
-      }
-    });
-  });
 })();

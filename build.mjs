@@ -21,7 +21,7 @@ const urlArg = process.argv.find((a) => a.startsWith('--url='));
 const siteUrl = (urlArg ? urlArg.slice(6) : (process.env.SITE_URL || DEFAULT_SITE_URL)).replace(/\/+$/, '');
 
 const data = await import(pathToUrl(R('src/data.js')));
-const { site, nav, hero, projectsSection, projects, practice, about, contact, footer } = data;
+const { site, nav, hero, work, projects, services, process: processSection, about, contact, footer } = data;
 
 function pathToUrl(p) { return 'file:///' + p.replace(/\\/g, '/').replace(/^\//, ''); }
 
@@ -41,20 +41,34 @@ const projectsHtml = projects
       ? ` srcset="${small} 1600w, ${p.coverImage} 3200w" sizes="(max-width: 860px) 88vw, 30vw"`
       : '';
     const media = `<img src="${p.coverImage}"${srcset} alt="${p.coverAlt}" width="1600" height="1000" loading="lazy" decoding="async">`;
+    const facts = [
+      ['Problem', p.problem],
+      ['Built', p.built],
+      ['My role', p.role]
+    ]
+      .map(([k, v]) => `<div class="work-fact"><dt>${k}</dt><dd>${v}</dd></div>`)
+      .join('\n              ');
+    const linkLine = isLink
+      ? `<span class="work-card-link">${p.linkLabel}<span class="arrow" aria-hidden="true">↗</span></span>`
+      : `<span class="work-card-link is-muted">${p.linkLabel}</span>`;
     const body = `<div class="work-card-media">
             ${media}
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
               <span class="work-card-idx">${p.index}</span>
-              <span class="work-card-state${isLink ? '' : ' is-building'}">${p.statusLabel}</span>
+              <span class="work-card-state ${isLink ? 'is-live' : 'is-research'}">${p.statusLabel}</span>
             </div>
             <h3 class="work-card-title">${p.title}</h3>
-            <p class="work-card-sub">${p.subtitle}</p>
+            <p class="work-card-cat">${p.category}</p>
             <p class="work-card-desc">${p.summary}</p>
+            <dl class="work-facts">
+              ${facts}
+            </dl>
+            ${linkLine}
           </div>`;
     const open = isLink
-      ? `<a class="work-card" id="project-${p.id}" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${p.title}（新窗口）">`
+      ? `<a class="work-card" id="project-${p.id}" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.title} (new tab)">`
       : `<div class="work-card is-static" id="project-${p.id}">`;
     const close = isLink ? '</a>' : '</div>';
     return `        ${open}
@@ -63,40 +77,59 @@ const projectsHtml = projects
   })
   .join('\n');
 
-const practiceHtml = practice.items
+const servicesHtml = services.items
   .map(
-    (c) => `        <li class="capability">
-          <span class="capability-num">${c.num}</span>
-          <h3 class="capability-title">${c.title}<span class="capability-cn">${c.cn}</span></h3>
-          <p class="capability-desc">${c.desc}</p>
+    (s) => `        <li class="service">
+          <span class="service-num">${s.num}</span>
+          <h3 class="service-title">${s.title}</h3>
+          <p class="service-desc">${s.desc}</p>
         </li>`
   )
   .join('\n');
 
+const processHtml = processSection.steps
+  .map(
+    (s) => `          <li class="process-step">
+            <span class="process-num">${s.num}</span>
+            <h4 class="process-step-title">${s.title}</h4>
+            <p class="process-step-desc">${s.desc}</p>
+          </li>`
+  )
+  .join('\n');
+
 const aboutParagraphs = about.paragraphs.map((p) => `          <p>${p}</p>`).join('\n');
-
-
-
-const configured = contact.channels.filter((c) => c.value);
-const channelsHtml = configured.length
-  ? `<div class="contact-channels">\n${configured
-      .map((c) => {
-        if (c.href) {
-          return `            <a class="channel" href="${c.href}" target="_blank" rel="noopener noreferrer"><span class="channel-label">${c.label}</span><span class="channel-value">${c.value}</span><span class="channel-copy" aria-hidden="true">↗</span></a>`;
-        }
-        return `            <button class="channel" type="button" data-copy="${c.value}" aria-label="复制${c.label}：${c.value}"><span class="channel-label">${c.label}</span><span class="channel-value">${c.value}</span><span class="channel-copy">复制</span></button>`;
-      })
-      .join('\n')}\n        </div>`
-  : `        <div class="contact-pending">
-          <span class="contact-pending-label">Channels · 联系方式</span>
-          <p>${contact.pendingNote}</p>
-        </div>`;
-
-const openForHtml = contact.openFor.map((o) => `            <li>${o}</li>`).join('\n');
+const aboutPillars = about.pillars
+  .map(
+    (p) => `            <li class="about-pillar"><span class="about-pillar-label">${p.label}</span><span class="about-pillar-text">${p.text}</span></li>`
+  )
+  .join('\n');
+const aboutClosing = about.closing.map((p) => `          <p>${p}</p>`).join('\n');
 
 const nowItems = about.now.items
   .map((t) => `              <li>${t}</li>`)
   .join('\n');
+
+const contactParagraphs = contact.paragraphs.map((p) => `          <p class="contact-copy">${p}</p>`).join('\n');
+
+const contactCtas = (() => {
+  const parts = [];
+  if (contact.email && contact.email.value) {
+    const q = `subject=${encodeURIComponent(contact.email.subject)}&body=${encodeURIComponent(
+      contact.email.body.join('\n\n')
+    )}`;
+    parts.push(
+      `          <a class="btn" href="mailto:${contact.email.value}?${q}">${contact.email.label}<span class="arrow" aria-hidden="true">→</span></a>`
+    );
+  }
+  if (contact.x && contact.x.href && contact.x.value) {
+    parts.push(
+      `          <a class="channel-x" href="${contact.x.href}" target="_blank" rel="noopener noreferrer">${contact.x.label}<span class="arrow" aria-hidden="true">↗</span></a>`
+    );
+  }
+  return `        <div class="contact-actions">\n${parts.join('\n')}\n        </div>`;
+})();
+
+const openForHtml = contact.openFor.map((o) => `            <li>${o}</li>`).join('\n');
 
 const urlTags = siteUrl
   ? `<link rel="canonical" href="${siteUrl}/">
@@ -105,7 +138,7 @@ const urlTags = siteUrl
 
 const ogImage = site.ogImage.startsWith('http') ? site.ogImage : siteUrl ? `${siteUrl}/${site.ogImage}` : site.ogImage;
 
-const emailChannel = contact.channels.find((c) => c.key === 'email' && c.value);
+const emailChannel = contact.email && contact.email.value ? contact.email : null;
 
 const jsonld = JSON.stringify(
   {
@@ -113,15 +146,16 @@ const jsonld = JSON.stringify(
     '@type': 'Person',
     name: site.shortName,
     alternateName: site.name,
-    jobTitle: 'Independent AI Builder',
+    jobTitle: 'Independent AI Builder · Product Creator',
     description: site.description,
     ...(emailChannel ? { email: 'mailto:' + emailChannel.value } : {}),
     ...(siteUrl ? { url: siteUrl + '/' } : {}),
-    knowsAbout: ['AI Applications', 'Digital Products', 'Data & Visualization', 'Knowledge Systems'],
+    ...(contact.x && contact.x.href ? { sameAs: [contact.x.href] } : {}),
+    knowsAbout: ['Websites', 'MVP Prototyping', 'AI Applications', 'Data Visualization', 'Knowledge Systems'],
     workExample: projects.map((p) => ({
       '@type': 'WebSite',
       name: p.title,
-      description: p.subtitle,
+      description: p.summary,
       ...(p.liveUrl ? { url: p.liveUrl } : {}),
       creativeWorkStatus: p.status === 'live' ? 'Published' : 'In development'
     }))
@@ -157,52 +191,53 @@ const js = fs.readFileSync(R('src/main.js'), 'utf8');
 
 const tokens = {
   LANG: site.lang,
+  OG_LOCALE: site.ogLocale,
   TITLE: site.title,
   DESCRIPTION: site.description,
   KEYWORDS: site.keywords,
   THEME_COLOR: site.themeColor,
   SITE_NAME: site.name,
   SHORT_NAME: site.shortName,
-  OG_TITLE: `${site.name} — Independent AI Builder`,
+  OG_TITLE: `${site.name} | AI Builder & Product Creator`,
   OG_IMAGE: ogImage,
   URL_TAGS: urlTags,
   JSONLD: jsonld,
   NAV_LINKS: navLinks,
   HERO_EYEBROW: hero.eyebrow,
-  HERO_EYEBROW_CN: hero.eyebrowCn,
   HERO_TITLE: heroTitle,
-  HERO_CN_HEADLINE: hero.cnHeadline,
   HERO_LEDE: hero.lede,
   HERO_CTA_HREF: hero.primaryCta.href,
   HERO_CTA_LABEL: hero.primaryCta.label,
   HERO_CTA2_HREF: hero.secondaryCta.href,
   HERO_CTA2_LABEL: hero.secondaryCta.label,
+  HERO_AVAILABILITY: hero.availability,
   HERO_META: heroMeta,
   HERO_PHOTO: hero.photo.image,
   HERO_PHOTO_ALT: hero.photo.alt,
   FIG_LEFT: hero.figureCaption.left,
   FIG_RIGHT: hero.figureCaption.right,
   FIG_MARK: fs.readFileSync(R('src/art/lxt-wordmark.svg'), 'utf8').trim(),
-  PROJECTS_NUM: projectsSection.num,
-  PROJECTS_EYEBROW: projectsSection.eyebrow,
-  PROJECTS_EYEBROW_CN: projectsSection.eyebrowCn,
-  PROJECTS_TITLE: projectsSection.title,
-  PROJECTS_INTRO: projectsSection.intro,
+  WORK_NUM: work.num,
+  WORK_EYEBROW: work.eyebrow,
+  WORK_TITLE: work.title,
+  WORK_INTRO: work.intro,
   PROJECTS_HTML: projectsHtml,
-  PRACTICE_NUM: practice.num,
-  PRACTICE_EYEBROW: practice.eyebrow,
-  PRACTICE_EYEBROW_CN: practice.eyebrowCn,
-  PRACTICE_TITLE: practice.title,
-  PRACTICE_LEDE: practice.lede,
-  PRACTICE_HTML: practiceHtml,
-  PRACTICE_NOTE: practice.note,
-  PRACTICE_CTA_HREF: practice.cta.href,
-  PRACTICE_CTA_LABEL: practice.cta.label,
+  SERVICES_NUM: services.num,
+  SERVICES_EYEBROW: services.eyebrow,
+  SERVICES_TITLE: services.title,
+  SERVICES_INTRO: services.intro,
+  SERVICES_HTML: servicesHtml,
+  SERVICES_CTA_LABEL: services.cta.label,
+  SERVICES_CTA_HREF: services.cta.href,
+  PROCESS_EYEBROW: processSection.eyebrow,
+  PROCESS_TITLE: processSection.title,
+  PROCESS_HTML: processHtml,
   ABOUT_NUM: about.num,
   ABOUT_EYEBROW: about.eyebrow,
-  ABOUT_EYEBROW_CN: about.eyebrowCn,
   ABOUT_TITLE: about.title,
   ABOUT_PARAGRAPHS: aboutParagraphs,
+  ABOUT_PILLARS: aboutPillars,
+  ABOUT_CLOSING: aboutClosing,
   NOW_LABEL: about.now.label,
   NOW_DATE: about.now.date,
   NOW_ITEMS: nowItems,
@@ -218,11 +253,11 @@ const tokens = {
   ABOUT_SIGNATURE: about.signature,
   CONTACT_NUM: contact.num,
   CONTACT_EYEBROW: contact.eyebrow,
-  CONTACT_EYEBROW_CN: contact.eyebrowCn,
   CONTACT_TITLE: contact.title,
-  CONTACT_CN: contact.cn,
-  CONTACT_CHANNELS: channelsHtml,
+  CONTACT_PARAGRAPHS: contactParagraphs,
+  CONTACT_CTAS: contactCtas,
   CONTACT_OPEN: openForHtml,
+  FOOTER_TAGLINE: footer.tagline,
   FOOTER_NOTE: footer.note,
   YEAR: site.year,
   STYLE: fontCss + '\n' + css,
@@ -306,4 +341,4 @@ const headers = `# 由 build.mjs 生成；Cloudflare Pages 读取 \`_headers\`
 fs.writeFileSync(R('dist/_headers'), headers, 'utf8');
 console.log('built dist/index.html  ' + kb(Buffer.byteLength(html)) + '  (fonts ' + kb(fontBytes) + ' raw)');
 console.log('built dist/life.html   ' + kb(Buffer.byteLength(lifeHtml)));
-console.log('projects:', projects.length, '| channels configured:', configured.length, '| siteUrl:', siteUrl || '(none)');
+console.log('projects:', projects.length, '| email set:', !!emailChannel, '| x set:', !!(contact.x && contact.x.href), '| siteUrl:', siteUrl || '(none)');
