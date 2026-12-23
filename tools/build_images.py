@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
-TARGETS = ["thinking-lab-cover.jpg", "duzheng-cover.jpg", "football-edge-cover.jpg"]
+TARGETS = ["thinking-lab-cover.jpg", "duzheng-cover.jpg", "football-edge-cover.jpg", "pawverse-cover.jpg"]
 
 for name in TARGETS:
     src = os.path.join(ASSETS, name)

@@ -38,7 +38,7 @@ const projectsHtml = projects
     const isLink = p.status === 'live' && p.liveUrl;
     const small = p.coverImage.replace(/\.jpg$/, '-1600.jpg');
     const srcset = fs.existsSync(R(small))
-      ? ` srcset="${small} 1600w, ${p.coverImage} 3200w" sizes="(max-width: 860px) 88vw, 30vw"`
+      ? ` srcset="${small} 1600w, ${p.coverImage} 3200w" sizes="(max-width: 860px) 88vw, 47vw"`
       : '';
     const media = `<img src="${p.coverImage}"${srcset} alt="${p.coverAlt}" width="1600" height="1000" loading="lazy" decoding="async">`;
     const facts = [

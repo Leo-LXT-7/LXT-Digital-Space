@@ -61,8 +61,27 @@ export const work = {
 
 export const projects = [
   {
-    id: 'the-thinking-lab',
+    id: 'pawverse',
     index: '01',
+    title: 'PawVerse',
+    category: 'Consumer Product · AI Image',
+    summary:
+      'A festive pet portrait studio: upload a photo of your pet, receive an AI-assisted Christmas portrait, card, and gift.',
+    problem:
+      'A personalised holiday portrait is slow and expensive to commission, while generic AI tools return pets that no longer look like the animal they belong to.',
+    built:
+      'A bilingual, no-signup flow with four styles and a private result link, where the upload-to-delivery path is finished by hand within a day, plus card and gift formats built on the same portrait.',
+    role: 'Concept, brand, copy, interface design, and end-to-end build with AI-assisted development.',
+    coverImage: 'assets/pawverse-cover.jpg',
+    coverAlt: 'Screenshot of the PawVerse Christmas pet portrait homepage',
+    status: 'live',
+    statusLabel: 'Live',
+    liveUrl: 'https://pawverse-lxt.pages.dev/en',
+    linkLabel: 'pawverse-lxt.pages.dev'
+  },
+  {
+    id: 'the-thinking-lab',
+    index: '02',
     title: 'The Thinking Lab',
     category: 'Education · Knowledge Platform',
     summary: 'A bilingual learning platform exploring great minds, meaningful ideas, and personal growth.',
@@ -80,7 +99,7 @@ export const projects = [
   },
   {
     id: 'duzheng',
-    index: '02',
+    index: '03',
     title: 'Duzheng | 读政',
     category: 'Research · Knowledge Platform',
     summary: 'A research-driven platform designed to make complex policy documents easier to understand.',
@@ -98,7 +117,7 @@ export const projects = [
   },
   {
     id: 'football-edge',
-    index: '03',
+    index: '04',
     title: 'Football Edge',
     category: 'Data Analytics · Visualization',
     summary:
