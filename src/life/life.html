@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="LXT 的生活切片：十二张卡片悬在云海之上，拖动环视，点开看看。" />
+<meta name="description" content="LXT 的生活切片：十一张卡片悬在云海之上，拖动环视，点开看看。" />
 <meta name="theme-color" content="#eef2f7" />
 <title>LIFE · 云上空间</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23dce8f4'/%3E%3Ctext x='16' y='22' font-size='14' text-anchor='middle' fill='%231e2833' font-family='sans-serif'%3EL%3C/text%3E%3C/svg%3E" />
@@ -97,6 +97,22 @@
     transition:opacity 1.2s ease; letter-spacing:.34em; font-size:13px; color:var(--ink-3);
   }
   #veil.gone{ opacity:0; pointer-events:none; }
+
+  .topbar{z-index:35;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 4vw 16px}
+  .close-btn:not(.show){display:none}
+  .back-link,.flat{font:500 13px/1.5 var(--font);letter-spacing:0;padding:10px 6px;color:#162c38;border:none;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .flat[hidden],.shelf[hidden],.hint[hidden]{display:none}
+  .hint{color:#35404c;font-size:13px}
+  .shelf{position:fixed;inset:0;z-index:8;background:#edf3f8;overflow:auto;padding:95px 5vw 55px}
+  .shelf>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:1280px;margin:auto;gap:32px 18px}
+  .shelf figure{margin:0}
+  .shelf img,.shelf video{border-radius:7px}
+  .shelf :is(img,video){width:100%;height:auto;display:block}
+  .shelf figcaption{font-size:14px;padding-top:8px}
+  .shelf figcaption small{display:block;margin-top:6px;color:#4a6069}
+  body:has(.shelf:not([hidden])) .topbar{background:#edf3f8}
+  @media(max-width:440px){.top-actions{gap:6px}.brand span{font-size:9px}.back-link,.flat{font-size:12px;letter-spacing:0}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -108,18 +124,18 @@
     <b>LIFE</b>
     <span>云上空间</span>
   </div>
-  <div class="top-actions">
-    <a class="back-link" href="/">← 返回主站</a>
+  <div class="top-actions"><button class="flat" aria-expanded="false" aria-controls="shelf">平铺相册</button>
+    <a class="back-link" href="index.html#life">← 返回主站</a>
     <button class="close-btn" id="closeBtn" aria-label="退出聚焦">✕</button>
   </div>
 </div>
 
 <div class="hint" id="hint">拖动环视 · 点击卡片</div>
 
-<div class="caption" id="caption"><b></b><span></span></div>
+<div aria-live="polite" class="caption" id="caption"><b></b><span></span></div>
 
 <div class="video-layer" id="videoLayer">
-  <div class="video-frame"><video id="lifeVideo" playsinline loop preload="none"></video></div>
+  <div class="video-frame"><video id="lifeVideo" playsinline controls preload="none"></video></div>
   <div class="video-meta"><b id="vmTitle">For Alice</b><span id="vmSub">点空白处返回</span></div>
 </div>
 
@@ -130,8 +146,25 @@
 
 <div id="veil">LIFE</div>
 
-<script type="module">
-import * as THREE from './assets/three.module.min.js';
+<section class="shelf" id="shelf" hidden><div>{{grid}}</div></section>
+   <script>
+   const toggle=document.querySelector('.flat'),shelf=document.querySelector('.shelf')
+   function setGrid(open){
+     window.albumOpen=open
+     toggle.setAttribute('aria-expanded',String(open))
+     toggle.textContent=open?'云上空间':'平铺相册'
+     shelf.hidden=!open
+     document.querySelector('.hint').hidden=open
+     if(!open){shelf.querySelectorAll('video').forEach(v=>v.pause());window.redrawCloud?.()}
+   }
+   toggle.onclick=()=>setGrid(shelf.hidden)
+   window.flatOnly=()=>{
+     setGrid(true); toggle.hidden=true
+     document.getElementById('veil').classList.add('gone')
+   }
+   if(location.protocol==='file:'||matchMedia('(prefers-reduced-motion:reduce)').matches)setGrid(true)
+   </script><script type="module">
+const THREE=location.protocol==='file:'?null:await import('{{root}}assets/three.module.min.js').catch(()=>null);
 
 /* =========================================================
    0. 环境
@@ -144,19 +177,19 @@ const closeBtn = document.getElementById('closeBtn');
 const videoLayer = document.getElementById('videoLayer');
 const videoEl = document.getElementById('lifeVideo');
 
+function mount(){
+if (!THREE) return window.flatOnly()
 let renderer;
 try {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 } catch (err) {
-  document.getElementById('fallback').style.display = 'flex';
-  veil.classList.add('gone');
-  throw err;
+  return window.flatOnly();
 }
 
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
 renderer.setSize(window.innerWidth, window.innerHeight);
 host.appendChild(renderer.domElement);
-const gl = renderer.domElement;
+const gl = renderer.domElement; if (window.albumOpen) veil.classList.add("gone");
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 400);
@@ -273,19 +306,19 @@ function roundRect(g, x, y, w, h, r){
 }
 
 const CARDS = [
-  { title:'看展',        sub:'蝴蝶与沙发',      az:-32.7, el: -9, fy:0.5, img:'assets/life-gallery.jpg', c1:'#e6c9b6', c2:'#f7efe6', c3:'#c08a6e' },
-  { title:'卫城',        sub:'雅典 · 石柱与光',   az:-65.5, el: 10, img:'assets/life-athens.jpg', c1:'#c8c4b4', c2:'#f0ede4', c3:'#96a7bd' },
-  { title:'猫',          sub:'翻着肚皮 · 午后',   az:-98.2, el: -4, img:'assets/life-cat.jpg', c1:'#e7dcc7', c2:'#f7f2e8', c3:'#c6b28f' },
-  { title:'家人',        sub:'秋日的红杉',        az:-130.9, el:  9, fy:0.32, img:'assets/life-family.jpg', c1:'#a9cae8', c2:'#e4eef7', c3:'#7ba5c9' },
-  { video:true, img:'assets/life-alice.jpg', vsrc:'assets/life-alice.mp4',
+  { title:'看展',        sub:'蝴蝶与沙发',      az:-32.7, el: -9, fy:0.5, img:'{{root}}assets/life-gallery.jpg', c1:'#e6c9b6', c2:'#f7efe6', c3:'#c08a6e' },
+  { title:'卫城',        sub:'雅典 · 石柱与光',   az:-65.5, el: 10, img:'{{root}}assets/life-athens.jpg', c1:'#c8c4b4', c2:'#f0ede4', c3:'#96a7bd' },
+  { title:'猫',          sub:'翻着肚皮 · 午后',   az:-98.2, el: -4, img:'{{root}}assets/life-cat.jpg', c1:'#e7dcc7', c2:'#f7f2e8', c3:'#c6b28f' },
+  { title:'家人',        sub:'秋日的红杉',        az:-130.9, el:  9, fy:0.32, img:'{{root}}assets/life-family.jpg', c1:'#a9cae8', c2:'#e4eef7', c3:'#7ba5c9' },
+  { video:true, img:'{{root}}assets/life-alice.jpg', vsrc:'{{root}}assets/life-alice.mp4',
     title:'For Alice',   sub:'练琴房 · 29s',     az:  0,  el: -2, c1:'#b9cde0', c2:'#f7f0e4', c3:'#93a9bf' },
-  { title:'健身房',      sub:'每周三次',         az: 32.7, el: 12, fy:0.28, img:'assets/life-gym.jpg', c1:'#eccfba', c2:'#f9efe6', c3:'#cf9c76' },
-  { video:true, img:'assets/life-pingfan.jpg', vsrc:'assets/life-pingfan.mp4',
+  { title:'健身房',      sub:'每周三次',         az: 32.7, el: 12, fy:0.28, img:'{{root}}assets/life-gym.jpg', c1:'#eccfba', c2:'#f9efe6', c3:'#cf9c76' },
+  { video:true, img:'{{root}}assets/life-pingfan.jpg', vsrc:'{{root}}assets/life-pingfan.mp4',
     title:'平凡之路',    sub:'夜色里的弹唱 · 27s', az: 65.5, el: -8, c1:'#c9d6e6', c2:'#f2f6fa', c3:'#8fa3ba' },
-  { title:'弹唱',        sub:'一把木吉他',       az: 98.2, el: 11, fy:0.42, img:'assets/life-guitar.jpg', c1:'#b7bfd0', c2:'#e9ecf3', c3:'#7f889c' },
-  { title:'露营',        sub:'草地 · 一桌瓜果',   az:130.9, el:  8, img:'assets/life-camp.jpg', c1:'#cdd8b9', c2:'#f0f3e6', c3:'#93a878' },
-  { title:'徒步',        sub:'云里的一段山脊',    az:163.6, el: -7, img:'assets/life-ridge.jpg', c1:'#c6d6d2', c2:'#eef4f2', c3:'#87a49c' },
-  { title:'山顶',        sub:'天快亮的时候',     az:196.4, el: -4, fy:0.50, img:'assets/life-summit.jpg', c1:'#b4d0e4', c2:'#eaf2f8', c3:'#84a8c2' }
+  { title:'弹唱',        sub:'一把木吉他',       az: 98.2, el: 11, fy:0.42, img:'{{root}}assets/life-guitar.jpg', c1:'#b7bfd0', c2:'#e9ecf3', c3:'#7f889c' },
+  { title:'露营',        sub:'草地 · 一桌瓜果',   az:130.9, el:  8, img:'{{root}}assets/life-camp.jpg', c1:'#cdd8b9', c2:'#f0f3e6', c3:'#93a878' },
+  { title:'徒步',        sub:'云里的一段山脊',    az:163.6, el: -7, img:'{{root}}assets/life-ridge.jpg', c1:'#c6d6d2', c2:'#eef4f2', c3:'#87a49c' },
+  { title:'山顶',        sub:'天快亮的时候',     az:196.4, el: -4, fy:0.50, img:'{{root}}assets/life-summit.jpg', c1:'#b4d0e4', c2:'#eaf2f8', c3:'#84a8c2' }
 ];
 
 function drawCover(g, img, x, y, w, h, fy){
@@ -561,7 +594,7 @@ function handleTap(e){
 let videoTimer = null;
 
 function focus(mesh){
-  focused = mesh;
+  focused = mesh; document.querySelector(".flat").hidden=true;
   const d = mesh.userData;
   const isVideo = !!d.def.video;
 
@@ -600,7 +633,7 @@ function focus(mesh){
 }
 
 function unfocus(){
-  focused = null;
+  focused = null; document.querySelector(".flat").hidden=false;
   targetFov = baseFov();
   cardMeshes.forEach(m => {
     m.userData.scaleTarget = m.userData.baseScale;
@@ -614,8 +647,21 @@ function unfocus(){
 }
 
 closeBtn.addEventListener('click', (e) => { e.stopPropagation(); unfocus(); });
-videoLayer.addEventListener('click', () => unfocus());
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape') unfocus(); });
+videoLayer.addEventListener('click', e => { if(e.target!==videoEl)unfocus(); });
+
+      window.addEventListener('keydown',e=>{
+        if (window.albumOpen) return;
+        if(e.key==='Escape') unfocus()
+        if(e.target.closest('button, a, video'))return;
+        if (e.key==='ArrowLeft'||e.key==='ArrowRight'){
+          unfocus()
+          targetYaw += THREE.MathUtils.degToRad(e.key==='ArrowLeft'?32.727:-32.727)
+        }
+        if (e.key==='Enter'&&!focused) {
+          const distance=m=>Math.abs(normalizeAngle(m.userData.az-targetYaw))
+          focus([...cardMeshes].sort((a,b)=>distance(a)-distance(b))[0])
+        }
+      })
 
 
 
@@ -623,15 +669,18 @@ window.addEventListener('keydown', (e) => { if (e.key === 'Escape') unfocus(); }
    5. 渲染
    ========================================================= */
 const clock = new THREE.Clock();
+let frameId;
 const tmpDir = new THREE.Vector3();
 const tmpVec = new THREE.Vector3();
 let started = false, elapsed = 0;
 
+window.redrawCloud = () => { cancelAnimationFrame(frameId); animate() };
 function animate(){
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (window.albumOpen) return;
   elapsed += dt;
   const t = elapsed;
-  const k = 1 - Math.exp(-dt * 7.0);
+  const k = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 1 - Math.exp(-dt * 7.0);
 
   yaw += (targetYaw - yaw) * k;
   pitch += (targetPitch - pitch) * k;
@@ -673,7 +722,7 @@ function animate(){
     setTimeout(() => veil.classList.add('gone'), 300);
     setTimeout(() => hintEl.classList.add('hide'), 7000);
   }
-  requestAnimationFrame(animate);
+  frameId = requestAnimationFrame(animate);
 }
 animate();
 
@@ -690,6 +739,8 @@ function onResize(){
 }
 window.addEventListener('resize', onResize);
 window.addEventListener('orientationchange', () => setTimeout(onResize, 280));
+}
+mount()
 </script>
 </body>
 </html>
