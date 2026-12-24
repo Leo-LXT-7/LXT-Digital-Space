@@ -61,7 +61,7 @@ export const en = {
     {num:'03',title:'Technology & Emotional Design',desc:'Exploring how AI and design can create meaningful, memorable human experiences.'}
   ],
   life:'Beyond the Screen',album:'Step into my 3D album',
-  lifeCopy:'A guitar on stage, a quiet bend in the river and a cat taking up the whole afternoon.',
+  lifeCopy:'There’s more to life than building things on a screen. I find inspiration in nature, music, sports, and the quiet moments in between. I’m endlessly curious about the world — not just what we can create, but how we can experience it.',
   photos:['Playing guitar on stage','LXT sitting in a tree above the river','A cat stretching out for a nap'],
   services:'Working together', how:'I start by asking who it’s for. We agree on the smallest useful version, build it, test it together and refine the details before launch and handover.',
   offerings:[
@@ -70,7 +70,7 @@ export const en = {
     ['Data & reading tools','From a long document to a set of time series, I design ways to explore the material, compare sources and find a way back.']
   ],
   contact:'Let’s build together', ready:'Open to collaborations', location:'Nanning, China', social:'Find me on X',
-  invite:'Tell me about a problem you keep coming back to, a first prototype or a project you’d like to make together.',
+  invite:'I’m always excited to meet curious minds, independent thinkers, and fellow builders. Whether you have an idea worth exploring, a project worth building, or simply an interesting perspective to share, I’d love to hear from you.',
   subject:'An idea for LXT', emailBody:'I’m thinking about…\n\nIt’s for…\n\nThe part I’d love your help with…'
 }
 
@@ -136,7 +136,7 @@ export const zh = {
     {num:'02',title:'AI × 教育',desc:'兴趣驱动的个性化英语学习。'},
     {num:'03',title:'AI × 情感体验',desc:'技术、创造力与情感价值的结合。'}
   ],
-  life:'数字世界之外',album:'逛逛我的云上相册',lifeCopy:'有时背着吉他上台，有时进山找一段安静的水。回到家，猫已经睡了一个下午。',
+  life:'数字世界之外',album:'逛逛我的云上相册',lifeCopy:'热爱自然、音乐与运动，也享受阅读、思考和独处的时光。比起给自己设定边界，我更愿意保持对世界的好奇，去探索、去体验、去感受生命的更多可能。',
   photos:['在舞台上弹唱','在山谷的溪水旁坐一会儿','翻着肚皮午睡的猫'],
   services:'合作方式',how:'可以从一个具体的使用场景聊起。我们先定下第一版要解决的问题和交付时间，再做出能试用的版本，根据反馈调整，最后测试、上线、交接。',
   offerings:[
@@ -145,7 +145,7 @@ export const zh = {
     ['资料或数据太多，想让人用起来','把分散的文档整理成可查证、可对照的阅读路径，或把多组数据放进能看清变化的图表和看板。']
   ],
   contact:'一起创造', ready:'欢迎交流与合作',location:'中国 · 南宁',
-  invite:'告诉我谁会用它，眼下哪一步最费劲。哪怕只有一句话，或者一张手绘草图，也可以发给我。',
+  invite:'期待与有思想、有创意、有行动力的人相遇。无论是一个新颖的想法、一次跨领域的探索，还是一个值得实现的项目，都欢迎与我交流。',
   subject:'和 LXT 聊聊一个想法',emailBody:'我想做的是……\n\n主要给谁用……\n\n目前最想解决的问题是……'
 }
 
