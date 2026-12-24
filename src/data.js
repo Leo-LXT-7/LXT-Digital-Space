@@ -44,9 +44,22 @@ export const en = {
     process:'I collect and clean public discussion and odds data, then align the two series by time. The current experiment is about making gaps and delays visible. The research is still private.',
     role:'Independent research, data collection and visualization design.',screen:'Original research cover for Football Edge'
   },
-  about:'About me', bio:'I’m LXT, an independent product creator based in Nanning, China. I use AI to get from a question to a working prototype, then take my time with the details.',
-  quote:'Keep it simple. Make it beautiful.',portrait:'LXT on the bank of the Li River in Guilin',
-  now:'On my desk', tasks:['Turning Football Edge into a visual study','Reading Hegel’s Science of Logic, one concept at a time','Writing English lessons for middle schoolers'],
+  about:'About me',
+  bio:[
+    'I’m LXT, an independent AI builder and product creator driven by curiosity and a desire to make things that matter.',
+    'My interests span philosophy, history, technology, and design. I’m fascinated by the possibilities that emerge when seemingly unrelated disciplines come together.',
+    'For me, AI is more than a tool for productivity. It’s a creative medium that allows me to explore ideas, challenge conventional boundaries, and turn imagination into real experiences.',
+    'I build to explore, to learn, and to create something meaningful. I’m always open to connecting with curious minds and people who love making things.'
+  ],
+  portrait:'LXT on the bank of the Li River in Guilin',
+  philosophyLabel:'Personal Philosophy',
+  philosophy:['Stay curious.','Think independently.','Keep creating.'],
+  exploringLabel:'Currently Exploring',
+  exploring:[
+    {num:'01',title:'Digital Identity & 3D Experiences',desc:'Exploring personalized digital avatars and interactive virtual experiences.'},
+    {num:'02',title:'AI & Human Learning',desc:'Rethinking language learning through personal interests, intelligent discovery, and immersive practice.'},
+    {num:'03',title:'Technology & Emotional Design',desc:'Exploring how AI and design can create meaningful, memorable human experiences.'}
+  ],
   life:'Beyond the Screen',album:'Step into my 3D album',
   lifeCopy:'A guitar on stage, a quiet bend in the river and a cat taking up the whole afternoon.',
   photos:['Playing guitar on stage','LXT sitting in a tree above the river','A cat stretching out for a nap'],
@@ -106,9 +119,23 @@ export const zh = {
     process:'我在整理公开讨论和赔率记录，清洗数据、对齐时间，再标出哪些时段值得回看。目前还在验证图表的表达方式，暂未对外开放。',
     role:'独立研究、数据采集与整理、可视化设计。',screen:'Football Edge 原版研究封面'
   },
-  about:'关于我',bio:'我是 LXT，住在南宁。做产品的时候，我喜欢先把最有意思的那一步做出来，拿给人试一试。看他在哪里停下、在哪里笑，比我自己想上半天管用。',
-  quote:'保持简单，做得好看。', portrait:'在桂林漓江边的 LXT',
-  now:'最近在做', tasks:['把 Football Edge 里的数据画成图','慢慢读黑格尔的《逻辑学》','给中学生写英语学习材料'],
+  about:'关于我',
+  bio:[
+    '我是 LXT，一名独立数字产品创造者（AI Builder）。',
+    '我对世界保持好奇，热衷于哲学、历史、科技与设计，也喜欢探索不同领域之间那些尚未被发现的可能性。',
+    'AI 让我有机会跨越传统的专业边界，将思考、想象与创意转化为真实的产品。',
+    '我希望创造的不仅是好用、好看的工具，更是能够启发思考、解决问题、带来独特体验的作品。'
+  ],
+  portrait:'在桂林漓江边的 LXT',
+  philosophyLabel:'个人理念',
+  philosophy:['保持好奇，独立思考，持续创造。'],
+  philosophySub:'Stay curious. Think independently. Keep creating.',
+  exploringLabel:'正在探索',
+  exploring:[
+    {num:'01',title:'AI × 数字人',desc:'个性化数字分身与 3D 互动体验。'},
+    {num:'02',title:'AI × 教育',desc:'兴趣驱动的个性化英语学习。'},
+    {num:'03',title:'AI × 情感体验',desc:'技术、创造力与情感价值的结合。'}
+  ],
   life:'数字世界之外',album:'逛逛我的云上相册',lifeCopy:'有时背着吉他上台，有时进山找一段安静的水。回到家，猫已经睡了一个下午。',
   photos:['在舞台上弹唱','在山谷的溪水旁坐一会儿','翻着肚皮午睡的猫'],
   services:'合作方式',how:'可以从一个具体的使用场景聊起。我们先定下第一版要解决的问题和交付时间，再做出能试用的版本，根据反馈调整，最后测试、上线、交接。',

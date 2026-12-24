@@ -87,7 +87,12 @@ function render(c){
  const modules={
  experiments:section('experiments',heading('experiments')+card('football',3)),
  about:section('about',`<div class="portrait">${img('portrait-main',c.portrait)}<small>${zh?'漓江 · 桂林':'Li River, Guilin'}</small></div>
- <div class="bio">${heading('about')}<p>${c.bio}</p><blockquote>${c.quote}</blockquote><div class="now"><b>${c.now}</b><time datetime="2026-12">${zh?'2026 年 12 月':'Dec 2026'}</time></div><ul>${c.tasks.map(task=>`<li>${task}</li>`).join('')}</ul></div>`),
+ <div class="bio">${heading('about')}<div class="bio-text">${c.bio.map(p=>`<p>${p}</p>`).join('')}</div></div>
+ <div class="philosophy"><span class="label">${c.philosophyLabel}</span>
+ <p class="philosophy-main">${c.philosophy.map(line=>`<span>${line}</span>`).join('')}</p>
+ ${c.philosophySub?`<p class="philosophy-sub">${c.philosophySub}</p>`:''}</div>
+ <div class="exploring"><span class="label">${c.exploringLabel}</span>
+ <ul>${c.exploring.map(({num,title,desc})=>`<li><small>${num}</small><div><h3>${title}</h3><p>${desc}</p></div></li>`).join('')}</ul></div>`),
  life:section('life',`${heading('life',`<a class="textlink" href="${album}">${c.album} ${icon('ne')}</a>`)}<p>${c.lifeCopy}</p>
  <a href="${album}" class="album" aria-label="${c.album}">${['life-guitar','life-river','life-cat'].map((file,i)=>img(file,c.photos[i])).join('')}<span class="round">${icon('ne')}</span></a>`),
  services:section('services',`<div>${heading('services')}<p>${c.how}</p><a href="#contact" class="textlink">${c.secondary} ${icon('ne')}</a></div>

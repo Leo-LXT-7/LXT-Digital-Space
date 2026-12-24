@@ -164,18 +164,28 @@ button:hover>.right{transform:translateX(3px)}
 
 .track,.audio-backup{background:#181b17a8;padding:3px 15px 3px 4px;border-radius:28px}
 .wave{border-color:#fffa}
-#about{display:grid;grid-template-columns: .78fr 1.22fr;gap:10%;align-items:center}
-.portrait{position:relative;max-width:445px}
+#about{display:grid;grid-template-columns: .78fr 1.22fr;gap:0 10%;align-items:start}
+.portrait{position:relative;grid-column:1;grid-row:1;max-width:445px}
 .portrait img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:6px}
 .portrait small{position:absolute;bottom:15px;left:18px;color:white;background:#131410ab;border-radius:2px;padding:6px 10px}
-.bio{max-width:600px}
-blockquote{font-style:italic;font-size:clamp(30px,3vw,46px);margin:34px 0;line-height:1.2;color:#394c40;letter-spacing:-.023em}
-:lang(zh-CN) blockquote{font:500 clamp(27px,2.36vw,38px)/1.45 "Songti SC",serif}
-.now{padding-bottom:15px;border-bottom:1px solid var(--line)}
-.now time{color:var(--muted)}
-.bio ul{list-style:none;line-height:1.55}
-.bio li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-.bio li:before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;margin-top:9px;flex:none}
+.bio{grid-column:2;grid-row:1;max-width:620px}
+.bio-text p+p{margin-top:1.05em}
+:lang(zh-CN) .bio-text p{text-align:left}
+.label{display:block;font-size:11px;font-weight:500;letter-spacing:.105em;text-transform:uppercase;color:var(--muted)}
+:lang(zh-CN) .label{font-size:13px;letter-spacing:.1em}
+.philosophy{grid-column:1/-1;grid-row:2;margin-top:clamp(46px,5vw,74px);padding-top:clamp(28px,3vw,38px);border-top:1px solid var(--line)}
+.philosophy-main{font-family:var(--display);font-size:clamp(34px,4.4vw,60px);line-height:1.08;letter-spacing:-.032em;color:#394c40;margin-top:18px;max-width:20em}
+.philosophy-main span{display:block}
+.philosophy-sub{margin-top:20px;font-size:14px;color:var(--muted)}
+:lang(zh-CN) .philosophy-main{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.2vw,44px);line-height:1.5;letter-spacing:.01em;max-width:none;text-align:left}
+.exploring{grid-column:1/-1;grid-row:3;margin-top:clamp(40px,4.4vw,64px);padding-top:clamp(24px,2.6vw,32px);border-top:1px solid var(--line)}
+.exploring ul{list-style:none;display:grid;border-bottom:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.8vw,44px);margin-top:6px}
+.exploring li{padding:20px 0 0;border-top:1px solid var(--line)}
+.exploring li small{display:block;font-size:12px;letter-spacing:.06em;color:var(--muted);padding-bottom:12px}
+.exploring h3{font-family:var(--display);font-size:21px;line-height:1.28;letter-spacing:-.02em;margin-bottom:7px}
+.exploring p{font-size:15px;line-height:1.65}
+:lang(zh-CN) .exploring h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.01em}
+:lang(zh-CN) .exploring p{line-height:1.85;text-align:left}
 #life{position:relative}
 #life p{max-width:48em;margin:-6px 0 32px}
 #life .textlink,#services .textlink{font-size:15px}
@@ -354,10 +364,20 @@ dialog[open]{animation:open .27s ease-out}
  #index strong{font-size:25px}
  #index button>span{display:none}
  #index .icon{width:19px}
- .portrait{margin:0 0 30px;max-width:none}
+ .portrait{position:relative;margin:0 0 34px;max-width:none}
  .portrait img{aspect-ratio:1.02;object-position:50% 52%}
- blockquote{font-size:30px;margin:24px 0}
- .bio li{padding-block:11px}
+ .portrait small{position:absolute;bottom:12px;left:12px}
+ .philosophy{margin-top:38px}
+ .philosophy-main{font-size:clamp(30px,8.4vw,42px);line-height:1.12}
+ :lang(zh-CN) .philosophy-main{font-size:clamp(25px,6.9vw,32px);line-height:1.55}
+ .philosophy-sub{margin-top:14px;font-size:13px}
+ .exploring{margin-top:34px}
+ .exploring ul{grid-template-columns:minmax(0,1fr);gap:0;border-bottom:0}
+ .exploring li{padding:16px 0;border-top:0;border-bottom:1px solid var(--line)}
+ .exploring li small{padding-bottom:8px}
+ .exploring h3{font-size:19px}
+ :lang(zh-CN) .exploring h3{font-size:18px}
+ .exploring p,:lang(zh-CN) .exploring p{font-size:14.5px}
  #life{display:flex;flex-direction:column}
  #life .section-heading{display:contents}
  #life .textlink{order:3;margin-top:16px}
