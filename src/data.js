@@ -7,7 +7,7 @@ export const en = {
   first:'Ideas into', second:'experiences',
   intro:'I explore what’s possible at the intersection of AI, design and human imagination.',
   primary:'Explore my work', secondary:'Let’s build together',
-  work:'Selected Work', order:['paw','lab','du'], sections:['experiments','about','life','services'],
+  work:'Selected Work', order:['paw','lab','du','lib'], sections:['experiments','about','life','services'],
   labels:{detail:'View case study',visit:'Visit site', live:'Live',research:'In research',open:'View project',notes:'Research notes', role:'My role',screen:'From the product',close:'Close', menu:'Menu',download:'Open recording',music:'Play piano',pause:'Pause piano',sound:'For Alice · LXT',grid:'Gallery',list:'Index',gift:'Open a sample gift',photos:'Product gallery',copy:'Copy email address',copied:'Email copied',skip:'Skip to content',top:'Back to top',next:'Next image',prev:'Previous image'},
   paw:{
     title:'PawVerse',type:'AI portraits & digital gifts', tag:'Featured project',
@@ -34,6 +34,14 @@ export const en = {
     story:'When you move between a long document and three different interpretations, it’s easy to lose track of who said what.',
     process:'I separated source text, commentary and research notes. Readers can skim the outline, read closely, compare perspectives and return to a particular passage when preparing a brief.',
     role:'Research framework, information architecture, interface and development.',screen:'Duzheng’s four-step reading path in Chinese'
+  },
+  lib:{
+    title:'The Private Study', type:'3D reading room', link:'https://lxt-private-library.pages.dev/',
+    summary:'A room you can walk into, with ten classics waiting on the shelf.',
+    headline:'Walk to the shelf and open a book.',
+    story:'I wanted a place for the few books I keep returning to. A long page holds the words, but not the light through the window, the chair by the desk, or the moment you change your mind and reach for a different volume.',
+    process:'The room is built from code: shelves, a rug, a desk and a window, with ten covers standing where you can reach them. Every book opens into a reader with a chapter list, adjustable type and a bookmark kept in your browser. The texts come from public-domain editions, and each cover is credited to its source.',
+    role:'Concept, 3D scene, interaction design, reading experience and development.',screen:'The study on entry, with ten classics on the shelves'
   },
   experiments:'Experiments',
   football:{
@@ -82,7 +90,7 @@ export const zh = {
   first:'让想法，',second:'成为真实的作品',
   intro:'从能拆开的宠物礼盒，到随身的线上书房。<br class="desk">我用 AI 和设计，把生活里的灵感做成产品。',
   primary:'探索我的作品',secondary:'聊聊你的想法',
-  work:'精选作品',order:['paw','du','lab'],sections:['services','experiments','about','life'],
+  work:'精选作品',order:['paw','du','lab','lib'],sections:['services','experiments','about','life'],
   labels:{detail:'看设计过程',visit:'体验产品',live:'已上线',research:'研究中',open:'查看案例',notes:'阅读研究笔记',role:'我做了什么',screen:'产品实景',close:'关闭',menu:'菜单',download:'打开钢琴录音',music:'听我弹琴',pause:'暂停播放',sound:'致爱丽丝 · LXT',grid:'画廊',list:'目录',gift:'拆开示例礼盒',photos:'产品图集',copy:'复制邮箱地址',copied:'邮箱已复制',skip:'跳至正文',top:'回到顶部',next:'下一张',prev:'上一张'},
   paw:{
     title:'PawVerse',type:'AI 宠物写真与数字礼物',tag:'本期主打',
@@ -109,6 +117,14 @@ export const zh = {
     story:'有时候，我们记住了乔布斯说过的一句话，却不清楚他当时面对什么选择。我想把这部分也留给读者。',
     process:'五本英文人物专题，分别讲解决问题、创造、财富、判断和自律。零碎时间可以读中英对照的短句，想读得更深，就按章节往下走。网站会记住上次读到的位置。',
     role:'人物研究、章节策划、双语内容组织、阅读界面和网站开发。',screen:'The Thinking Lab 首页和第一卷人物专题'
+  },
+  lib:{
+    title:'私人书房',type:'3D 阅读空间',link:'https://lxt-private-library.pages.dev/',
+    summary:'一间可以推门进去的书房，十本经典立在架上。',
+    headline:'在书架间漫步，翻开一本经典。',
+    story:'一开始，我只是想给自己喜欢的几本书找个地方。很长的网页能放下文字，却放不下读书时的光、窗边的椅子，和走到书架前忽然想换一本的那个瞬间。',
+    process:'房间是代码搭出来的：书架、地毯、书桌和一扇朝树的窗，十本封面立在你伸手可及的位置。每本书都能翻开，带篇章目录、字号调节，阅读进度存在本机浏览器里。正文取自公版，每张封面都标注了来源。',
+    role:'概念、三维场景、交互与阅读体验设计、开发。',screen:'推门进入后的书房，十本经典立在架上'
   },
   experiments:'创意实验室',
   football:{

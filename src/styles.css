@@ -127,7 +127,7 @@ button:hover>.right{transform:translateX(3px)}
 .state{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .state:before,.location>span:first-child:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#498369}
 .paw .state:before{background:#bce2b6}
-.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;margin-top:68px}
+.pair{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:5%;margin-top:68px}
 .pair .entry:last-child{margin-top:88px}
 .art{aspect-ratio:1.46;position:relative;overflow:hidden;border-radius:7px;display:block;width:100%;container-type:inline-size}
 .round{position:absolute;right:20px;top:20px;background:#fffef7;color:var(--ink);transition:transform .35s}

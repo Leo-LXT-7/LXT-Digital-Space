@@ -21,7 +21,7 @@ const style = read('src/styles.css').replace(/url\(fonts\/([\w.-]+)\)/g, (_,name
   return 'url(data:font/woff2;base64,' + font.toString('base64') + ')'
 })
 
-const ids={paw:'project-pawverse',lab:'project-the-thinking-lab',du:'project-duzheng',football:'project-football-edge'}
+const ids={paw:'project-pawverse',lab:'project-the-thinking-lab',du:'project-duzheng',lib:'project-private-library',football:'project-football-edge'}
 const paths={
   ne:'M5 19 19 5 M5.5 5H19v13.5',
   down:'M12 3v18m-7-7 7 7 7-7',right:'M3 12h18m-7-7 7 7-7 7',
@@ -64,7 +64,7 @@ function render(c){
  <audio preload="none" src="${base}assets/piano.m4a"></audio><a class="audio-backup" hidden href="${base}assets/piano.m4a">${l.download} ↗</a></div>
  </section>`
  const books=`<span class="books" aria-hidden="true">${['elon-musk','steve-jobs','charlie-munger'].map((person,i)=>`<span class="book">${img(person)}<span><small>THE MIND OF</small>${['ELON<br>MUSK','STEVE<br>JOBS','CHARLIE<br>MUNGER'][i]}</span></span>`).join('')}</span>`
- const art={lab:books,du:`<span class="policy">${img('duzheng',c.du.screen)}</span>`,football:img('football',c.football.screen)}
+ const art={lab:books,du:`<span class="policy">${img('duzheng',c.du.screen)}</span>`,lib:img('private-library',c.lib.screen),football:img('football',c.football.screen)}
  const status=(k)=>`<small class="state">${k==='football'?l.research:l.live}</small>`
  const card=(k,i)=>`<article id="${ids[k]}" class="entry ${k}">
  <button class="art" aria-label="${l.open} · ${c[k].title}" data-open="${k}" aria-haspopup="dialog">${art[k]}<span class="round">${icon('ne')}</span></button>
@@ -85,7 +85,7 @@ function render(c){
  const controls=`<div class="views"><button aria-pressed="true" data-view="gallery">${icon('grid')}${l.grid}</button><button aria-pressed="false" data-view="index">${icon('list')}${l.list}</button></div>`
  const work=section('work',`${heading('work',controls)}<div id="gallery">${feature}<div class="pair">${c.order.map((k,i)=>i?card(k,i):'').join('')}</div></div><ol id="index" hidden>${index}</ol>`)
  const modules={
- experiments:section('experiments',heading('experiments')+card('football',3)),
+ experiments:section('experiments',heading('experiments')+card('football',4)),
  about:section('about',`<div class="portrait">${img('portrait-main',c.portrait)}<small>${zh?'漓江 · 桂林':'Li River, Guilin'}</small></div>
  <div class="bio">${heading('about')}<div class="bio-text">${c.bio.map(p=>`<p>${p}</p>`).join('')}</div></div>
  <div class="philosophy"><span class="label">${c.philosophyLabel}</span>
