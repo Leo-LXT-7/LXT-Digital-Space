@@ -70,7 +70,9 @@ function render(c){
  <button class="art" aria-label="${l.open} · ${c[k].title}" data-open="${k}" aria-haspopup="dialog">${art[k]}<span class="round">${icon('ne')}</span></button>
  <div class="entry-info"><div class="small-line"><span>${int(i)} &nbsp; / &nbsp; ${c[k].type}</span>${status(k)}</div>
  <h3>${c[k].title}</h3><p>${c[k].summary}</p>
- <div class="links">${details(k,k==='football'?l.notes:l.detail)}${c[k].link?external(c[k].link,l.visit):''}</div></div>
+ <div class="links">${k==='lib'
+  ?`${external(c[k].link,c[k].cta||l.visit,'primary')}${details(k,c[k].detail||l.detail)}`
+  :`${details(k,c[k].detail||(k==='football'?l.notes:l.detail))}${c[k].link?external(c[k].link,c[k].cta||l.visit):''}`}</div></div>
  </article>`
  const feature=`<article class="paw" id="project-pawverse" data-slide="0">
  <div class="slides" role="group" aria-label="${l.photos}">${img('pawverse-gift',c.paw.images[0],'','eager')}</div>
@@ -114,9 +116,9 @@ function render(c){
  <div class="case-text"><div class="small-line">${item.type}</div><h2 id="dialog-${k}">${item.headline}</h2>
  <p>${item.story}</p>
  ${paw?`<div class="compare"><figure>${img('yunxi-everyday',item.before)}<figcaption>${item.before}</figcaption></figure><figure>${img('yunxi-christmas',item.after)}<figcaption>${item.after}</figcaption></figure></div>`:''}
- <p>${item.process}</p><figure class="screen">${img(shot,item.screen)}<figcaption>${item.screen}</figcaption></figure>
+ ${Array.isArray(item.process)?item.process.map(p=>`<p>${p}</p>`).join(''):`<p>${item.process}</p>`}<figure class="screen">${img(shot,item.screen)}<figcaption>${item.screen}</figcaption></figure>
  <h3>${l.role}</h3><p>${item.role}</p>
- <div class="links">${item.link?external(item.link,l.visit,'primary'):''}${paw?external(item.link+'#gift',l.gift):''}</div>
+ <div class="links">${item.link?external(item.link,item.cta||l.visit,'primary'):''}${paw?external(item.link+'#gift',l.gift):''}</div>
  </div></dialog>`}
  const meta={'@context':'https://schema.org','@type':'ProfilePage',url:canon,inLanguage:c.lang,mainEntity:{'@type':'Person',name:'LXT',jobTitle:zh?'独立数字创造者':'Independent Creator',url:site,email:'mailto:'+mail,sameAs:['https://x.com/lxtbuilds']},hasPart:c.order.map(k=>({'@type':'WebSite',name:c[k].title,url:c[k].link,description:c[k].summary}))}
  const tokens = {

@@ -5,7 +5,7 @@ export const en = {
   nav:{work:'Work',experiments:'Experiments',about:'About',life:'Life',contact:'Get in touch'},
   identity:'LXT — Independent Creator',
   first:'Ideas into', second:'experiences',
-  intro:'I explore what’s possible at the intersection of AI, design and human imagination.',
+  intro:'I’m LXT, an independent creator building with AI. My projects range from a private study you can walk through to a digital gift you can unwrap.',
   primary:'Explore my work', secondary:'Let’s build together',
   work:'Selected Work', order:['paw','lab','du','lib'], sections:['experiments','about','life','services'],
   labels:{detail:'View case study',visit:'Visit site', live:'Live',research:'In research',open:'View project',notes:'Research notes', role:'My role',screen:'From the product',close:'Close', menu:'Menu',download:'Open recording',music:'Play piano',pause:'Pause piano',sound:'For Alice · LXT',grid:'Gallery',list:'Index',gift:'Open a sample gift',photos:'Product gallery',copy:'Copy email address',copied:'Email copied',skip:'Skip to content',top:'Back to top',next:'Next image',prev:'Previous image'},
@@ -36,11 +36,12 @@ export const en = {
     role:'Research framework, information architecture, interface and development.',screen:'Duzheng’s four-step reading path in Chinese'
   },
   lib:{
-    title:'The Private Study', type:'3D reading room', link:'https://lxt-private-library.pages.dev/',
-    summary:'A room you can walk into, with ten classics waiting on the shelf.',
+    title:'The Private Study', type:'3D reading room', link:'https://lxt-private-library.pages.dev/?lang=en',
+    cta:'Enter the study',detail:'Behind the project',
+    summary:'A quiet corner of the web. Browse ten classics, pull a book from the shelf, and settle in for a few pages.',
     headline:'Walk to the shelf and open a book.',
     story:'I wanted a place for the few books I keep returning to. A long page holds the words, but not the light through the window, the chair by the desk, or the moment you change your mind and reach for a different volume.',
-    process:'The room is built from code: shelves, a rug, a desk and a window, with ten covers standing where you can reach them. Every book opens into a reader with a chapter list, adjustable type and a bookmark kept in your browser. The texts come from public-domain editions, and each cover is credited to its source.',
+    process:['The room is built from code: shelves, a rug, a desk and a window, with ten covers standing where you can reach them. Every book opens into a reader with a chapter list, adjustable type and a bookmark kept in your browser.','The ten books share a cover design created for this room. Open the edition details for each book to see where its text comes from.'],
     role:'Concept, 3D scene, interaction design, reading experience and development.',screen:'The study on entry, with ten classics on the shelves'
   },
   experiments:'Experiments',
@@ -54,10 +55,9 @@ export const en = {
   },
   about:'About me',
   bio:[
-    'I’m LXT, an independent AI builder and product creator driven by curiosity and a desire to make things that matter.',
-    'My interests span philosophy, history, technology, and design. I’m fascinated by the possibilities that emerge when seemingly unrelated disciplines come together.',
-    'For me, AI is more than a tool for productivity. It’s a creative medium that allows me to explore ideas, challenge conventional boundaries, and turn imagination into real experiences.',
-    'I build to explore, to learn, and to create something meaningful. I’m always open to connecting with curious minds and people who love making things.'
+    'I’m LXT, an independent creator based in Nanning, China. I read philosophy and history, play the piano, and build things for the web.',
+    'A question often gets me started. What would it feel like to walk into someone’s bookshelf? That became The Private Study. How do people make difficult decisions? I started The Thinking Lab to find out.',
+    'Sometimes the best way I know to explore a question is to build something people can try.'
   ],
   portrait:'LXT on the bank of the Li River in Guilin',
   philosophyLabel:'Personal Philosophy',
@@ -86,9 +86,9 @@ export const zh = {
   lang:'zh-CN', title:'LXT 数字空间｜独立创造者与产品设计',
   description:'我是 LXT，在南宁独立做产品。这里有 PawVerse 宠物礼物、读政、The Thinking Lab，还有我的数据实验和生活相册。',
   nav:{work:'作品',services:'合作方式',about:'关于我',life:'生活',contact:'联系我'},
-  identity:'LXT · 独立数字创造者',
+  identity:'LXT · 中国南宁',
   first:'让想法，',second:'成为真实的作品',
-  intro:'从能拆开的宠物礼盒，到随身的线上书房。<br class="desk">我用 AI 和设计，把生活里的灵感做成产品。',
+  intro:'我是 LXT，一个喜欢把好奇心付诸实践的独立创造者。<br class="desk">我用 AI 和设计，做了一间可以走进去的书房，也为宠物设计了一份可以在线拆开的礼物。',
   primary:'探索我的作品',secondary:'聊聊你的想法',
   work:'精选作品',order:['paw','du','lab','lib'],sections:['services','experiments','about','life'],
   labels:{detail:'看设计过程',visit:'体验产品',live:'已上线',research:'研究中',open:'查看案例',notes:'阅读研究笔记',role:'我做了什么',screen:'产品实景',close:'关闭',menu:'菜单',download:'打开钢琴录音',music:'听我弹琴',pause:'暂停播放',sound:'致爱丽丝 · LXT',grid:'画廊',list:'目录',gift:'拆开示例礼盒',photos:'产品图集',copy:'复制邮箱地址',copied:'邮箱已复制',skip:'跳至正文',top:'回到顶部',next:'下一张',prev:'上一张'},
@@ -119,11 +119,12 @@ export const zh = {
     role:'人物研究、章节策划、双语内容组织、阅读界面和网站开发。',screen:'The Thinking Lab 首页和第一卷人物专题'
   },
   lib:{
-    title:'私人书房',type:'3D 阅读空间',link:'https://lxt-private-library.pages.dev/',
-    summary:'一间可以推门进去的书房，十本经典立在架上。',
+    title:'私人书房',type:'3D 阅读空间',link:'https://lxt-private-library.pages.dev/?lang=zh',
+    cta:'进入书房',detail:'设计故事',
+    summary:'一间可以走进去的 3D 书房。沿着书架挑一本书，在窗边坐下，读上几页。',
     headline:'在书架间漫步，翻开一本经典。',
     story:'一开始，我只是想给自己喜欢的几本书找个地方。很长的网页能放下文字，却放不下读书时的光、窗边的椅子，和走到书架前忽然想换一本的那个瞬间。',
-    process:'房间是代码搭出来的：书架、地毯、书桌和一扇朝树的窗，十本封面立在你伸手可及的位置。每本书都能翻开，带篇章目录、字号调节，阅读进度存在本机浏览器里。正文取自公版，每张封面都标注了来源。',
+    process:['房间是代码搭出来的：书架、地毯、书桌和一扇朝树的窗，十本封面立在你伸手可及的位置。每本书都能翻开，带篇章目录、字号调节，阅读进度存在本机浏览器里。','书架上有十本经典。封面采用书房统一设计，正文版本可在每本书的「版本来源」中查看。'],
     role:'概念、三维场景、交互与阅读体验设计、开发。',screen:'推门进入后的书房，十本经典立在架上'
   },
   experiments:'创意实验室',
@@ -137,10 +138,11 @@ export const zh = {
   },
   about:'关于我',
   bio:[
-    '我是 LXT，一名独立数字产品创造者（AI Builder）。',
-    '我对世界保持好奇，热衷于哲学、历史、科技与设计，也喜欢探索不同领域之间那些尚未被发现的可能性。',
-    'AI 让我有机会跨越传统的专业边界，将思考、想象与创意转化为真实的产品。',
-    '我希望创造的不仅是好用、好看的工具，更是能够启发思考、解决问题、带来独特体验的作品。'
+    '我是 LXT，生活在广西南宁。',
+    '我喜欢读哲学和历史，也喜欢研究新技术。过去，这些兴趣似乎各自独立。直到 AI 出现，我开始尝试把它们放在一起。',
+    '因为喜欢阅读，我做了一间可以走进去的书房。因为好奇那些改变世界的人如何思考，我做了 The Thinking Lab。',
+    '现在，我把大部分时间用来学习、设计和创造。偶尔弹琴，偶尔出门看看山水。',
+    '我依然有很多想弄明白的问题。有时候，做一个产品就是我寻找答案的方式。'
   ],
   portrait:'在桂林漓江边的 LXT',
   philosophyLabel:'个人理念',
