@@ -109,11 +109,12 @@ function render(c){
  </div></footer>`
  const modal=k=>{
  const item=c[k],paw=k==='paw'
+ const shot=paw?'gift-'+lang:{football:'football',du:'screen-duzheng',lib:'screen-private-library'}[k]||'screen-thinking-lab'
  return `<dialog id="case-${k}" aria-labelledby="dialog-${k}"><div class="case-bar"><strong>${item.title}</strong>${status(k)}<button class="close" aria-label="${l.close}" autofocus>${icon('x')}</button></div>
  <div class="case-text"><div class="small-line">${item.type}</div><h2 id="dialog-${k}">${item.headline}</h2>
  <p>${item.story}</p>
  ${paw?`<div class="compare"><figure>${img('yunxi-everyday',item.before)}<figcaption>${item.before}</figcaption></figure><figure>${img('yunxi-christmas',item.after)}<figcaption>${item.after}</figcaption></figure></div>`:''}
- <p>${item.process}</p><figure class="screen">${img(paw?'gift-'+lang:k==='football'?'football':'screen-'+(k==='du'?'duzheng':'thinking-lab'),item.screen)}<figcaption>${item.screen}</figcaption></figure>
+ <p>${item.process}</p><figure class="screen">${img(shot,item.screen)}<figcaption>${item.screen}</figcaption></figure>
  <h3>${l.role}</h3><p>${item.role}</p>
  <div class="links">${item.link?external(item.link,l.visit,'primary'):''}${paw?external(item.link+'#gift',l.gift):''}</div>
  </div></dialog>`}
